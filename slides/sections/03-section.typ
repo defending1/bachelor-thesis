@@ -36,7 +36,7 @@ Messaggio $s_r = [s_(1r), dots, s_(K r)]$ e codice $c_r = [c_(1r), dots, c_(J r)
 #align(center)[
   #image("../figures/antennae_step5.pdf", width: 80%)
 ]
-Otteniamo un tensore $T =cp(A,S,C) = sum_(r=1)^R a_r topp s_r topp c_r$.
+Otteniamo un tensore $T = cp(A,S,C) = sum_(r=1)^R a_r topp s_r topp c_r$.
 
 == Esperimento numerico
 La condizione di Kruskal
@@ -54,9 +54,9 @@ $
 2(4 + 1) = 10 <= 4 + 4 + 4
 $
 #pause
-Recuperiamo il tensore $T$ approssimandolo con $hat(T) = cp(hat(A), hat(S), hat(T))$
+Recuperiamo il tensore $T$ approssimandolo con $hat(T) = cp(hat(A), hat(S), hat(C))$
 $
-min_(hat(A), hat(S), hat(C)) norm( T - cp(hat(A), hat(S), hat(T)) ).
+min_(hat(A), hat(S), hat(C)) norm( T - cp(hat(A), hat(S), hat(C)) ).
 $
 #pagebreak(weak:true)
 

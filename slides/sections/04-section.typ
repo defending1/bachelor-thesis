@@ -5,7 +5,7 @@
 = Applicazione: complessità del prodotto tra matrici
 
 #definition[][
-  Un *algoritmo di moltiplicazione veloce* è un algoritmo che usa asintoticamente un numero minore
+  Un #def-hl[algoritmo di moltiplicazione veloce] è un algoritmo che usa asintoticamente un numero minore
   di operazioni rispetto all'algoritmo standard.
 ]
 
@@ -33,7 +33,7 @@ Possiamo vedere $algob(n)$ come un tensore $n^2 times n^2 times n^2$.
 
 #definition[][
   Date due matrici $A in RR^(n times n)$ e $B in RR^(n times n)$, consideriamo $vec(A)$, $vec(B)$.
-  Definiamo la *rappresentazione low-rank* di $algob(n) = cp(U,V,W)$ come
+  Definiamo la #def-hl[rappresentazione low-rank] di $algob(n) = cp(U,V,W)$ come
   $
   vec(C^top)
   &= sum_(r=1)^R (u_r^top vec(A)) mark(dot, #<dot>, #green)

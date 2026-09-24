@@ -78,7 +78,7 @@
   Dati degli spazi vettoriali $A,B,C$ di dimensioni $dim(A) = dim(B) = dim(C) = bold(a)$ e un
   tensore $T$ di rango multilineare $(bold(a), bold(a), bold(a))$. Se $T$ ha rango $bold(a)$ allora la
   fattorizzazione è unica. In particolare, quando $krank(cal(S)_A) = krank(cal(S)_B) =
-  krank(cal(S)_C) = bold(a)$, la condizione dell'@eq-kruskal si estende ad
+  krank(cal(S)_C) = bold(a)$, la condizione (K-3D) si estende ad
   $
   bold(a) <= R <= 1/2 (bold(a) + bold(a)+ bold(a)) = 3/2 bold(a) - 1.
   $
@@ -112,17 +112,17 @@ con $rk(phi)$.
 === L'esponente
 
 #definition[
-  Un *circuito aritmetico* $Gamma$ è un grafo diretto, orientato, aciclico, finito, formato dai
+  Un #def-hl[circuito aritmetico] $Gamma$ è un grafo diretto, orientato, aciclico, finito, formato dai
   seguenti vertici:
-- *Inputs:* Vertici di grado entrante $0$ con etichette in $KK union {x_1, dots, x_n}$.
-- *Gates:* Vertici di grado entrante $2$ con etichette $+$ oppure $*$.
-- *Output:* Un unico vertice di grado uscente $0$.
+- #def-hl[Inputs:] Vertici di grado entrante $0$ con etichette in $KK union {x_1, dots, x_n}$.
+- #def-hl[Gates:] Vertici di grado entrante $2$ con etichette $+$ oppure $*$.
+- #def-hl[Output:] Un unico vertice di grado uscente $0$.
 ]
 #pagebreak()
 
 #definition[Funzione costo][
-  Sia $Gamma$ un circuito aritmetico. La *funzione
-  costo* associata a $Gamma$ è definita come
+  Sia $Gamma$ un circuito aritmetico. La #def-hl[funzione
+  costo] associata a $Gamma$ è definita come
   $
   C_(Gamma)^("tot")(algob(n)) = &"#moltiplicazioni e addizioni"\ &"per calcolare" algob(n) "su" Gamma.
   $
@@ -133,7 +133,7 @@ con $rk(phi)$.
   $
   M_(KK) (n) := inf_(Gamma in cal(C)_phi) C_(Gamma)(algob(n)), quad
   $
-  il numero di operazione necessarie a calcolare $algob(n)$.
+  il numero di operazioni necessarie a calcolare $algob(n)$.
 ]
 
 
@@ -269,23 +269,30 @@ Da cui (sostituendo $2$ con $hat(n)$)
 #proposition[
   Se $rk(algob(hat(n))) <= R$ per degli interi positivi $n, R$, allora $omega <= log_(hat(n))
   R.$
-]<prop-omega-bound>
+]<prop-omega-bound-hat>
 Da cui,
 $
 omega <= inf_n log_n rk(algob(n)).
 $
-#pagebreak()
 
-#example[
-  $
-  omega <= log_2 rk(algob(2)) = log_2 7 approx 2.81.
-  $
-  Che è il bound più basso per $omega$ ottenibile da $algob(2)$.
+
+=== Esperimenti numerici
+
+#empty-slide[
+  #align(center + horizon)[
+    #image("../figures/sequential_grid_plot.pdf", width: 100%, height: 100%, fit: "contain")
+  ]
+]
+
+#empty-slide[
+  #align(center + horizon)[
+    #image("../figures/parallel_grid_plot_strassen_only.pdf", width: 100%, height: 100%, fit: "contain")
+  ]
 ]
 
 
 
-=== Esperimento numerico
+#pagebreak()
 
 Bini et Al.@bini1979n2 trovano l'algoritmo $algob(3,2,2)$ di complessità $3 log_12 10 approx
 2.7799$, che migliora $omega$.

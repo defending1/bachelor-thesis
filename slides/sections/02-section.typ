@@ -1,5 +1,5 @@
 #import "../lib.typ": *
-
+#import "../figures/speranza_cetz.typ": speranza-cetz-horizontal, speranza-cetz-angled
 
 
 = Un teorema di unicità
@@ -7,7 +7,7 @@
 
 == Controesempio
 
-La decomposizione di una #mat-hl[matrice] $M$ in somma di $R$ matrici di rango uno
+La decomposizione di una #mat-hl[matrice] $M$ in somma di $R = rank(M) > 1$ matrici di rango uno
 $
 M = U V^top = u_1 v_1 + u_2 v_2 + dots.c + u_R v_R.
 $
@@ -19,7 +19,13 @@ $
 
 \
 #pause
-#align(center)[#text(35pt, weight: "bold", fill: gradient.radial(..color.map.rainbow))[\*Per i tensori c'è speranza!\*]]
+// #align(center)[#text(35pt, weight: "bold", fill: gradient.radial(..color.map.rainbow))[\*Per i tensori c'è speranza!\*]]
+// Render in slide or document:
+#align(center)[
+  #speranza-cetz-horizontal(scale: 0.22)
+]
+
+
 
 == Enunciato (provvisorio)
 
@@ -36,11 +42,11 @@ $
 
 
 #definition[Essenziale unicità][
-  Una fattorizzazione $ T = sum_(r=1)^R a_r topp b_r topp c_r in A topp B topp C $ di rango $R$ è *essenzialmente unica* se esistono degli
+  Una fattorizzazione $ T = sum_(r=1)^R a_r topp b_r topp c_r in A topp B topp C $ di rango $R$ è #def-hl[essenzialmente unica] se esistono degli
   scalari $ alpha_1,beta_1,gamma_1,alpha_2,beta_2, gamma_2, dots, alpha_R, beta_R, gamma_R $ tali
   che $alpha_r beta_r gamma_r = 1$ e una permutazione $sigma in frak(S)_R$ tali che
   $
-  T = sum_(r=1)^R alpha_r a_(sigma(r)) topp beta_r b_(sigma(r)) topp c_r c_(sigma(r)).
+  T = sum_(r=1)^R alpha_r a_(sigma(r)) topp beta_r b_(sigma(r)) topp gamma_r c_(sigma(r)).
   $
 ]<def:essunq>
 
@@ -48,17 +54,17 @@ $
 Sia $W$ uno spazio vettoriale di dimensione finita.
 #definition[$r$-posizione generale][
   Sia $cal(S) subset
-  PP W$ un sottoinsieme di punti. Gli elementi di $cal(S)$ si dicono in *$r$-posizione generale* se
+  PP W$ un sottoinsieme di punti. Gli elementi di $cal(S)$ si dicono in #def-hl[$r$-posizione generale] se
   nessuna $r$-upla di punti giace su un sottospazio proiettivo di dimensione $r-2$.
 ]
 #pause
 #remark[
-- *$2$-posizione generale* se nessuna coppia di punti coincide.
-- *$3$-posizione generale* se nessuna terna di punti giace su una retta.
+- #remark-hl[$2$-posizione generale] se nessuna coppia di punti coincide.
+- #remark-hl[$3$-posizione generale] se nessuna terna di punti giace su una retta.
 ]
 #pagebreak()
 #definition[$k$-rango][
-  Il *$k$-rango* di un sottoinsieme $SS subset PP W$ è il massimo intero
+  Il #def-hl[$k$-rango] di un sottoinsieme $SS subset PP W$ è il massimo intero
   positivo $r$ tale che i punti di $cal(S)$ sono in $r$-posizione generale. Lo indichiamo con $ krank(cal(S)) .$
 ]
 
@@ -77,43 +83,46 @@ Sia $W$ uno spazio vettoriale di dimensione finita.
 == Il Teorema di Kruskal
 
 #theorem[Kruskal @KRUSKAL197795 @landsberg2009kruskalstheorem][
-  Sia $T in A topp B topp C$ un tensore che ammette una fattorizzazione $T = sum_(r = 1)^R u_r topp
-  v_r topp w_r$ di lunghezza $R$.
-  Siano $cal(S)_A = {[u_r]}, cal(S)_B ={[v_r]}, cal(S)_C = {[w_r]}$. Se vale
+  Sia $T in A topp B topp C$ un tensore che ammette una fattorizzazione $ T = sum_(r = 1)^R u_r topp
+  v_r topp w_r. $
+  Siano $cal(S)_A = {[u_r]}, cal(S)_B ={[v_r]}, cal(S)_C = {[w_r]}.$ Se vale
   #named-eq("K-3D")[
     $ 2(R + 1) <= krank(cal(S)_A) + krank(cal(S)_B) + krank(cal(S)_C), $
-  ] <eq-kruskal>
+  ]
   allora $T$ ha rango $R$ e la sua fattorizzazione è essenzialmente unica.
 ]
+#pagebreak(weak:true)
 
-#pagebreak()
 #proposition[Permutation lemma][
-  Siano $SS = {p_1, dots, p_R}$ e $tilde(SS) = {q_1, dots, q_R}$ due insiemi di punti a due a due
-  distinti in $PP W$. Supponiamo che $ango(tilde(SS)) = W$.
-  Se ogni iperpiano $H subset PP W$ tale che $\#(tilde(SS) inter H) >= dim(H) + 1$ allora soddisfa $ \#(tilde(SS) inter
+  Siano $SS, tilde(SS) subset PP W$ due insiemi di $R$ punti
+  distinti con $ango(tilde(SS)) = W$.
+  Se per ogni iperpiano $H subset PP W$ tale che $\#(tilde(SS) inter H) >= dim(H) + 1$ vale: $ \#(tilde(SS) inter
   H) <= \#(SS inter H). $ Allora $markhl(SS =
   tilde(SS), #<tesi>) #annot(<tesi>)[]$.
 ]
+#pause
 _Idea._
 Consideriamo la proprietà
 $
 (cal(P)_k):"Ogni" k"-piano" L "tale che" \#(tilde(SS) inter L) >= dim(L)+1 = k+1,\ "allora"
 \#(tilde(SS) inter L) <= \#(SS inter L).
 $
-#pagebreak()
 $(cal(P)_0)$ è vera e implica $markhl(SS =
 tilde(SS), #<tesi>) #annot(<tesi>)[]$.\
+
+#pagebreak()
+Per ipotesi $(cal(P)_(bold(w)-2))$ è vera.\
 #pause
-Per ipotesi induttiva $(cal(P)_(bold(w)-2))$ è vera.\
+Mostriamo $(cal(P)_(k+1)) => (cal(P)_k)$.
+#align(center)[#image("../figures/drawing.pdf", width: 72%)]
 #pause
-Mostriamo $(cal(P)_(k+1)) => (cal(P)_k)$. Da cui otteniamo
+Da cui otteniamo
 $
 (cal(P)_(bold(w)-2)) => (cal(P)_(bold(w)- 3)) => dots.c => (cal(P)_1) => (cal(P)_0) => markhl(SS =
 tilde(SS), #<tesi>).
 #annot(<tesi>)[Tesi]
 $
-#pause
-#align(center)[#image("../figures/drawing.pdf", width: 72%)]
+
 
 #pagebreak(weak:true)
 _Idea (Teorema di Kruskal)._
