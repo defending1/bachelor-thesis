@@ -1,0 +1,67 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\title{Peer Review: Capitolo 1 -- La fattorizzazione CP}
+\author{Antigravity Reviewer}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Valutazione Generale}
+Il capitolo offre un'ottima introduzione ai tensori, al loro rango (e le relative patologie come il border rank) e alla fattorizzazione CP, culminando con un'esposizione dell'algoritmo Alternating Least-Squares (ALS). L'organizzazione logica dei contenuti è ben strutturata e l'uso degli esempi (come il calcolo del border rank e la distribuzione del rango tipico) arricchisce notevolmente la trattazione. 
+Tuttavia, sono presenti alcune inesattezze matematiche, imprecisioni notazionali e piccoli errori tipografici/ortografici che dovrebbero essere corretti prima della stesura finale.
+
+\section{Commenti Scientifici e Notazionali (Maggiori)}
+
+\begin{itemize}
+    \item \textbf{Definizione 1 (Mappe bilineari):} La mappa è definita come $\varphi : U \times V \to W$, ma subito dopo si fa riferimento alle funzioni lineari $f(u, \cdot)$ e $f(\cdot, v)$. Si consiglia di uniformare la notazione usando $\varphi(u, \cdot)$ e $\varphi(\cdot, v)$.
+    
+    \item \textbf{Prodotto Tensoriale vs Vettori (Eq. 2 e successivi):} Nell'Equazione \ref{eq:rk1_components} per la scrittura in componenti del tensore $T = a^{(1)} \otimes a^{(2)} \otimes \cdots \otimes a^{(d)}$, le componenti sono scritte come $T_{i_1, \ldots, i_d} = a_{i_1}^{(1)} v_{i_2}^{(2)} \cdots v_{i_d}^{(d)}$. C'è un'incongruenza nei nomi dei vettori (da $a$ si passa a $v$). Si suggerisce di usare lo stesso simbolo (es. $a_{i_k}^{(k)}$ o $v_{i_k}^{(k)}$).
+    
+    \item \textbf{Definizione di Ordinamento Naturale:} Nel definire i passi $s_j$, viene riportato $s_{j+1} = n_1 \cdots n_j = \prod_{h=1}^j n_h = s_k n_k$. Quel $s_k n_k$ è con molta probabilità un refuso per $s_j n_j$.
+    
+    \item \textbf{Definizione 14 (Prodotto di Kronecker):} L'espressione degli indici a margine della matrice espansa a blocchi risulta confusa. Si dice $c_{kl} = a_{ij}b_{nl}$, ma in genere le coordinate di $B$ usano altri indici. Inoltre, le variabili $\alpha = \mathcal{L}^*(i,k)$ e $\beta = \ldots$ menzionate dopo la matrice sembrano monche e decontestualizzate dal resto dell'equazione. È necessario rivedere la notazione degli indici in questa formula.
+    
+    \item \textbf{Dimostrazione del Teorema del rango (Prop. 1):} Al passaggio $r \le \text{rank}(U_d \otimes \cdots \otimes U_2) = r_2 \cdots r_d$, il rango del prodotto di matrici $U_i$ non è $r_i$, ma $\text{rank}(U_i)$. Poiché le $U_i$ sono matrici dei fattori della decomposizione CP e non matricizzazioni (unfolding), $\text{rank}(U_i)$ non coincide con il rango multilineare $r_i$, quindi il limite trovato (ossia $\prod_{i \ge 2} \text{rank}(U_i)$) non dimostra la disuguaglianza voluta $r \le r_2 \cdots r_d$. 
+    
+    \textbf{Come sistemare il passaggio:} La stima $r \le \prod_{i \neq j} r_i$ può essere dimostrata in maniera più chiara restando nel formalismo del calcolo tensoriale e del prodotto tensore. Basti notare che lo spazio delle colonne dell'unfolding $\mathcal{T}_k(T)$ (che ha dimensione $r_k$) contiene tutte le mode-$k$ fibers del tensore. Chiamando questo sottospazio $V_k \subseteq \mathbb{K}^{n_k}$, abbiamo che $T \in V_1 \otimes V_2 \otimes \cdots \otimes V_d$. 
+    Fissando una base $\{v_{j_k}^k\}_{j_k=1}^{r_k}$ per ogni spazio $V_k$, il tensore $T$ si può esprimere come combinazione lineare dei prodotti tensoriali delle basi:
+    \[ T = \sum_{j_1=1}^{r_1} \sum_{j_2=1}^{r_2} \cdots \sum_{j_d=1}^{r_d} g_{j_1, j_2, \dots, j_d} \left( v_{j_1}^1 \otimes v_{j_2}^2 \otimes \cdots \otimes v_{j_d}^d \right). \]
+    Raccogliendo rispetto al primo modo, possiamo definire un nuovo vettore $w^{(j_2, \dots, j_d)} = \sum_{j_1=1}^{r_1} g_{j_1, \dots, j_d} v_{j_1}^1 \in V_1$. Sostituendolo, otteniamo:
+    \[ T = \sum_{j_2=1}^{r_2} \cdots \sum_{j_d=1}^{r_d} w^{(j_2, \dots, j_d)} \otimes v_{j_2}^2 \otimes \cdots \otimes v_{j_d}^d. \]
+    Questa scrittura è esplicitamente una decomposizione CP in somma di elementi di rango 1. Poiché la sommatoria ha esattamente $r_2 \times r_3 \times \dots \times r_d$ addendi, per definizione di rango tensoriale (CP) segue che $r \le r_2 r_3 \cdots r_d$. Ragionando simmetricamente per ogni altro modo $j$ si ottiene la tesi.
+    
+    \item \textbf{Complessità dell'ALS (Remark post Eq. 17):} Viene affermato: ``Calcolare $\mathcal{T}_1(T)(C \odot B)$ costa $O(mnpr)$, in quanto calcolare $C \odot B$ costa $O(mpr)$; essendo $C \odot B$ una matrice...". 
+    Attenzione: $C$ è di taglia $p \times r$ e $B$ è $n \times r$. L'operazione corretta per costruire la matrice $np \times r$ è il prodotto di Khatri-Rao $C \odot B$ (se questo è il simbolo scelto) o $C *_{KR} B$, e non il prodotto di Hadamard (che richiederebbe matrici della stessa taglia). Il costo $O(mpr)$ sembra quindi un refuso derivato dalla confusione tra le taglie (si calcola $np \times r$). Il costo di $C \odot B$ (Khatri-Rao) è $O(npr)$. La moltiplicazione finale per $\mathcal{T}_1(T)$ costa $O(mnpr)$.
+\end{itemize}
+
+\section{Lingua, Stile ed Errori Tipografici (Minori)}
+
+\begin{itemize}
+    \item \textbf{Ortografia:} Nelle domande sul problema del rango (Sezione ``Il problema del rango''), compare due volte la forma errata ``Qual'è''. In italiano, ``qual è'' si scrive senza apostrofo poiché si tratta di troncamento e non di elisione.
+    
+    \item \textbf{Sintassi e Flusso (Rango tipico):} La nota a piè di pagina 2 inizia con ``L'idea è presa una matrice...'', una formulazione un po' colloquiale e contorta. Suggerimento: ``L'idea alla base è che, data una matrice con entrate estratte da una distribuzione...''.
+    
+    \item \textbf{Incongruenze tipografiche nell'ambiente matematico:}
+    \begin{itemize}
+        \item Attenzione all'uso del comando \texttt{\textbackslash label} all'interno di \texttt{\textbackslash left\textbackslash lfloor ... \textbackslash right\textbackslash rfloor} (es. riga dell'equazione della prova dell'ordinamento naturale), che rischia di generare spazi indesiderati o errori di parsing.
+        \item Verso la fine del capitolo, c'è un errore di chiusura di parentesi in \texttt{\textbackslash L(i\_1, \textbackslash ldots, i\_\{d'\}; \textbackslash msiz![m][d']))}, in cui l'ultima parentesi tonda è doppia.
+    \end{itemize}
+    
+    \item \textbf{Variabili non istanziate (Snippet di codice macro):} 
+    Ci sono alcuni comandi LaTeX potenzialmente non definiti correttamente (es. \texttt{\textbackslash siwc\{\textbackslash alpha\}} o \texttt{\textbackslash ssiz\{r\}}) che potrebbero causare warning o output inattesi durante la compilazione. Si consiglia di verificare il file \texttt{.log}.
+    
+    \item \textbf{Inglesismi:} Termini come ``reshape'', ``slices'', ``fibers'' e ``unfoldings'' vengono introdotti correttamente ma a volte usati in modo misto (es. ``la slice'' vs ``la fetta''). È buona norma mantenere una nomenclatura coerente (idealmente usando l'italiano quando è stata introdotta un'adeguata traduzione, oppure mantenendo invariato l'inglese in corsivo).
+\end{itemize}
+
+\section{Conclusione e Suggerimenti}
+Il testo rappresenta una solida base. Suggerisco di prestare particolare attenzione all'allineamento notazionale (nomi degli indici, matrici e vettori) per garantire che il lettore possa seguire senza ambiguità le manipolazioni indicali. Si consiglia infine di ricontrollare i conti di complessità computazionale del prodotto di Khatri-Rao nell'ambito dell'algoritmo ALS, poiché la notazione e i valori indicati contengono delle imperfezioni.
+
+\end{document}

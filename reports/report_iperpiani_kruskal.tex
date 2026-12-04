@@ -1,0 +1,122 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{tikz}
+\usepackage{geometry}
+\geometry{a4paper, margin=2.5cm}
+\usepackage{parskip}
+
+\title{\textbf{L'Idea Geometrica della Costruzione degli Iperpiani $\hat{H}_S$ e $\hat{H}_T$\\nel Teorema di Kruskal}}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{Il Contesto e l'Obiettivo}
+Nella fase finale della dimostrazione del teorema di Kruskal, si suppone per assurdo che esistano due decomposizioni del tensore che differiscono per l'azione di due permutazioni distinte $\sigma \neq \tau$. Sia $j_0$ il primo indice in cui le due permutazioni differiscono: poniamo $s_0 = \sigma(j_0)$ e $t_0 = \tau(j_0)$, con $s_0 \neq t_0$.
+
+L'obiettivo è ``isolare'' $s_0$ e $t_0$. Più precisamente, si cercano due insiemi di indici $S, T \subset \{1, \ldots, r\}$ che godano di tre proprietà fondamentali:
+\begin{enumerate}
+    \item $s_0 \in S$ e $t_0 \in T$.
+    \item $S \cap T = \emptyset$ (i due insiemi sono disgiunti).
+    \item $S$ e $T$ non sono ``troppo grandi'', in modo da garantire l'esistenza di due iperpiani annullatori $\hat{H}_S \subset B$ e $\hat{H}_T \subset C$ che annullino quasi tutti i termini, lasciando sopravvivere solo quelli indicizzati da $S$ e $T$.
+\end{enumerate}
+
+\section*{L'Idea della Costruzione (Il ``Gioco di Sponde'')}
+La genialità della dimostrazione risiede nell'usare in sequenza i due spazi $C$ e $B$ e la definizione di \emph{Kruskal rank}, in modo che la costruzione in uno spazio crei i presupposti per la costruzione nell'altro.
+
+\subsection*{Passo 1: L'iperpiano $\hat{H}_T$ nello spazio $C$}
+Iniziamo operando nello spazio vettoriale $C$, che contiene i vettori $w_j$.
+Vogliamo un iperpiano $\hat{H}_T$ che separi $s_0$ e $t_0$. Scegliamo un iperpiano che \textbf{contenga $w_{s_0}$ ma non contenga $w_{t_0}$}. 
+
+Definiamo $T$ come l'insieme degli indici dei vettori che rimangono \emph{fuori} da $\hat{H}_T$:
+\[ T = \{j \mid w_j \notin \hat{H}_T\} \]
+\textbf{Osservazioni chiave:}
+\begin{itemize}
+    \item Poiché $w_{t_0} \notin \hat{H}_T$, sicuramente \textbf{$t_0 \in T$}.
+    \item Poiché $w_{s_0} \in \hat{H}_T$, sicuramente \textbf{$s_0 \notin T$}.
+    \item Poiché $\hat{H}_T$ è un iperpiano (codimensione 1), esso "assorbe" molti vettori. Per la proprietà del Kruskal rank (ogni insieme di cardinalità $\le \text{kr}_C$ è linearmente indipendente), $\hat{H}_T$ contiene almeno $\text{kr}_C - 1$ vettori. I restanti vettori, che formano $T$, sono quindi pochi. Grazie all'ipotesi originale del teorema di Kruskal si arriva a dimostrare che \textbf{$\#T \le \text{kr}_B - 1$}.
+\end{itemize}
+
+\subsection*{Passo 2: L'iperpiano $\hat{H}_S$ nello spazio $B$}
+Ora ci spostiamo nello spazio $B$, che contiene i vettori $v_j$. Sappiamo che $T$ è un insieme ``piccolo''.
+Consideriamo il sottospazio generato da tutti i vettori $v_t$ i cui indici stanno in $T$: $\text{span}(v_t \mid t \in T)$.
+Poiché $\#T \le \text{kr}_B - 1$, la dimensione di questo sottospazio è strettamente minore di $\text{kr}_B$.
+
+Questa è l'intuizione decisiva: il solo fatto che l'indice $s_0$ non sia in $T$ non basta a garantirci che il vettore $v_{s_0}$ sia fuori dallo span dei vettori $v_t$ (potrebbe esserne una combinazione lineare). Qui entra in gioco il Kruskal rank per ``salvarci'':
+
+Sappiamo che $\#T \le \text{kr}_B - 1$. Aggiungendo $s_0$, l'insieme di indici $T \cup \{s_0\}$ ha cardinalità al massimo $\text{kr}_B$. La definizione di Kruskal rank stabilisce che \emph{qualsiasi} sottoinsieme di vettori di cardinalità $\le \text{kr}_B$ è linearmente indipendente. Di conseguenza, l'insieme di vettori $\{v_{s_0}\} \cup \{v_t \mid t \in T\}$ è linearmente indipendente.
+
+Cosa implica esattamente questa indipendenza lineare? Per definizione, se un gruppo di vettori è linearmente indipendente, nessuno di essi può essere espresso come combinazione lineare degli altri. Se, per assurdo, $v_{s_0}$ appartenesse allo $\text{span}(v_t \mid t \in T)$, potremmo scriverlo come $v_{s_0} = \sum_{t \in T} c_t v_t$. Ma portando tutto a primo membro otterremmo $v_{s_0} - \sum c_t v_t = 0$, che è una combinazione lineare nulla non banale. Questo renderebbe l'insieme dipendente, contraddicendo il limite imposto dal Kruskal rank!
+
+Ecco perché l'indipendenza lineare ci fornisce la certezza algebrica che $v_{s_0} \notin \text{span}(v_t \mid t \in T)$. Essendo certi di questo, possiamo ``allargare'' questo sottospazio (estraendo i vettori mancanti per la base dall'insieme originario, escluso $v_{s_0}$) fino a formare un iperpiano $\hat{H}_S$ che continui a non contenere $v_{s_0}$. 
+Definiamo $S$ come l'insieme degli indici dei vettori che rimangono \emph{fuori} da $\hat{H}_S$:
+\[ S = \{j \mid v_j \notin \hat{H}_S\} \]
+\textbf{Osservazioni chiave:}
+\begin{itemize}
+    \item Poiché $v_{s_0} \notin \hat{H}_S$, sicuramente \textbf{$s_0 \in S$}.
+    \item Poiché tutto il sottospazio originario è contenuto in $\hat{H}_S$, nessun vettore indicizzato da $T$ esce dall'iperpiano. Cioè, per ogni $t \in T$, si ha $v_t \in \hat{H}_S$. Di conseguenza, \textbf{nessun elemento di $T$ appartiene ad $S$}.
+    \item Questo garantisce l'intersezione vuota: \textbf{$S \cap T = \emptyset$}.
+\end{itemize}
+
+
+\section*{Rappresentazione Visiva}
+Di seguito una rappresentazione concettuale dei due iperpiani. Nello Spazio $C$ separiamo $w_{s_0}$ da $w_{t_0}$, generando un insieme $T$ piccolo. Nello spazio $B$ riusciamo a "schiacciare" tutti i vettori con indici in $T$ dentro all'iperpiano $\hat{H}_S$, lasciando fuori $v_{s_0}$.
+
+\begin{figure}[htpb]
+\centering
+\begin{tikzpicture}[scale=1.4]
+  % ---------------- SPAZIO C ----------------
+  \node at (0, 3.6) {\large \textbf{Spazio $C$}};
+  
+  % Piano H_T
+  \filldraw[fill=blue!10, draw=blue!80, thick, rounded corners=2pt] (-3, -1.2) -- (2.5, -1.2) -- (3.5, 1.2) -- (-2, 1.2) -- cycle;
+  \node[blue!80!black, font=\large] at (-2.4, -0.8) {$\hat{H}_T$};
+  
+  % Vettore w_{s_0} SUL piano
+  \draw[->, thick, blue!60!black] (0,0) -- (2.0, 0.3) node[right, align=left] {$w_{s_0}$ \\ (in $\hat{H}_T \implies s_0 \notin T$)};
+  
+  % Altro vettore sul piano
+  \draw[->, thick, gray] (0,0) -- (-1.2, -0.5) node[below left] {$w_j \ (j \notin T)$};
+  
+  % Vettore w_{t_0} FUORI dal piano
+  \draw[->, ultra thick, red] (0,0) -- (0.2, 2.5) node[above] {$w_{t_0} \ (t_0 \in T)$};
+  
+  % Altro vettore fuori dal piano (in T)
+  \draw[->, thick, orange] (0,0) -- (-1.8, 1.6) node[left] {$w_t \ (t \in T)$};
+\end{tikzpicture}
+
+\vspace{1cm}
+
+\begin{tikzpicture}[scale=1.4]
+  % ---------------- SPAZIO B ----------------
+  \node at (0, 3.6) {\large \textbf{Spazio $B$}};
+  
+  % Piano H_S
+  \filldraw[fill=green!10, draw=green!80, thick, rounded corners=2pt] (-3, -1.2) -- (2.5, -1.2) -- (3.5, 1.2) -- (-2, 1.2) -- cycle;
+  \node[green!60!black, font=\large] at (-2.4, -0.8) {$\hat{H}_S$};
+  
+  % Sottospazio span(T) dentro H_S
+  \filldraw[fill=orange!20, draw=orange!80, dashed] (-1.5, -0.3) -- (2.0, 0.4) -- (2.3, 0.5) -- (-1.2, -0.2) -- cycle;
+  \node[orange!80!black, align=left] at (3.2, 0.6) {$\text{span}(v_t)_{t \in T}$\\ $\subset \hat{H}_S$};
+  
+  % Vettori v_t su questo sottospazio
+  \draw[->, thick, orange] (0,0) -- (1.7, 0.34) node[below right] {$v_{t_0}$};
+  \draw[->, thick, orange] (0,0) -- (-1.0, -0.2) node[above left] {$v_t$};
+  
+  % Vettore v_{s_0} FUORI dal piano
+  \draw[->, ultra thick, red] (0,0) -- (0.2, 2.5) node[above] {$v_{s_0} \ (s_0 \in S)$};
+  
+  % Altro vettore fuori dal piano (in S)
+  \draw[->, thick, gray] (0,0) -- (-1.8, 1.6) node[left] {$v_s \ (s \in S)$};
+\end{tikzpicture}
+\caption{Visualizzazione degli spazi vettoriali: in $C$, l'iperpiano $\hat{H}_T$ assorbe $w_{s_0}$ ma non $w_{t_0}$. In $B$, l'iperpiano $\hat{H}_S$ riesce ad assorbire \emph{tutti} i vettori indicizzati da $T$ (incluso $v_{t_0}$) senza assorbire $v_{s_0}$, garantendo che $S$ e $T$ siano disgiunti.}
+\end{figure}
+
+\section*{La Conclusione dell'Assurdo}
+Avendo trovato $S$ e $T$ disgiunti, consideriamo i vettori nello spazio duale $B^*$ e $C^*$ che si annullano esattamente su $\hat{H}_S$ e $\hat{H}_T$. Selezionando opportunamente elementi nell'ortogonale $\hat{H}_S^\perp \times \hat{H}_T^\perp$, applichiamo l'equazione tensoriale iniziale. 
+Ogni termine $\beta(v_j)\gamma(w_j)$ si annulla a meno che $j$ non appartenga \textbf{contemporaneamente} a $S$ e a $T$. Poiché $S \cap T = \emptyset$, tutti questi prodotti si annullano! Applicando lo stesso ragionamento all'altra espressione (quella con le permutazioni), otterremo una combinazione lineare non banale degli $u_j$ in cui sopravvivono pochi termini, portando a una violazione dell'indipendenza lineare dettata dal rango di Kruskal dello spazio $A$.
+
+\end{document}

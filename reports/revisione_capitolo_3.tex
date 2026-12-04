@@ -1,0 +1,46 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\title{Peer Review: Capitolo 3}
+\author{AI Assistant}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Valutazione Generale}
+Il capitolo è ben strutturato, chiaro e guida il lettore in modo logico dai concetti astratti dell'algebra multilineare (mappe bilineari e tensori strutturali) fino agli algoritmi concreti di moltiplicazione veloce e alle questioni di stabilità numerica. L'integrazione tra la decomposizione CP, il rango tensoriale e l'esponente di complessità $\omega$ è trattata in modo rigoroso e accessibile. Molto apprezzata la contestualizzazione storica (incluso il riferimento alle recenti scoperte tramite AI) sui limiti di $\omega$.
+
+\section{Risoluzione dei \texttt{\textbackslash todo}}
+Nel testo sono presenti alcuni comandi \texttt{\textbackslash todo} a cui è necessario dare risposta o che richiedono un'azione:
+\begin{enumerate}
+    \item \textbf{Riga 855}: \texttt{\textbackslash todo\{qui posso mettere \$ M(n) = O(\textbackslash log\_\{2\}7) \$?\}} \\
+    \textbf{Risposta}: \textbf{No}, non puoi scriverlo in quel modo. $O(\log_2 7)$ indicherebbe un tempo asintotico costante (poiché $\log_2 7$ è uno scalare). La notazione corretta è $O(n^{\log_2 7})$, poiché la complessità scala polinomialmente con la dimensione $n$ della matrice. È corretto lasciare la formula $M(n) \le O(n^{\log_2 7}) = O(n^{2.81})$.
+    \item \textbf{Riga 995}: \texttt{Winograd dimostra\textbackslash todo\{ref\}} \\
+    \textbf{Risposta}: La reference mancante da inserire nel file \texttt{.bib} per il limite inferiore del rango delle matrici $2 \times 2$ è: \\
+    \emph{Winograd, S. (1971). On multiplication of $2 \times 2$ matrices. Linear algebra and its applications, 4(4), 381-388.}
+    \item \textbf{Righe 7, 314, 484}: \texttt{\textbackslash todo\{Aggiornato\}}, \texttt{\textbackslash todo\{Aggiunto\}}, \texttt{\textbackslash todo\{aggiornato questo paragrafo\}} \\
+    \textbf{Risposta}: Ricordati di rimuovere questi tag per la versione finale della tesi.
+\end{enumerate}
+
+\section{Osservazioni Concettuali e Matematiche}
+\begin{itemize}
+    \item \textbf{Riga 353}: Scrivi \emph{``L'algoritmo naive ha $\omega = 3$''}. Tecnicamente, $\omega$ è l'estremo inferiore sull'esponente tra \emph{tutti} gli algoritmi possibili (come definito alla Def. 6). L'algoritmo naive ha complessità asintotica $O(n^3)$ e quindi \emph{dimostra} che $\omega \le 3$, ma l'algoritmo in sé non ``possiede'' l'esponente $\omega$. Suggerisco di riformulare in: \emph{``L'algoritmo naive dimostra che $\omega \le 3$''}.
+    \item \textbf{Riga 467}: Nella dimostrazione della Proposizione 5 (Equazione del prodotto tensoriale), al secondo passaggio manca un pedice $2$ nella notazione di $\varphi$. Hai scritto $\varphi_1(u_1,v_1) \otimes \varphi(u_2, v_2)$, ma dovrebbe essere $\varphi_1(u_1,v_1) \otimes \varphi_2(u_2, v_2)$.
+\end{itemize}
+
+\section{Refusi e Stile (Scrittura)}
+\begin{itemize}
+    \item \textbf{Riga 117}: \emph{``active multiplications''}. Sebbene comprensibile, quando usi termini inglesi all'interno del testo italiano è raccomandato l'uso del corsivo (\emph{active multiplications}).
+    \item \textbf{Riga 223}: \emph{``piu piccoli''} $\to$ \textbf{più piccoli} (manca l'accento).
+    \item \textbf{Riga 396}: \emph{``(che sarebbe del modesto formato $ (n^i)^2 \times (n^i)^2 \times (n^i)^2 $)''}. L'aggettivo ``modesto'' è usato in chiave ironica. Essendo un testo accademico, l'ironia potrebbe stonare. Suggerisco di sostituire con \emph{``formato proibitivo''} o \emph{``grande formato''}.
+    \item \textbf{Riga 516}: \emph{``Mappa bilineare concise''}. Se decidi di mantenere l'aggettivo in inglese, scrivilo in corsivo (\emph{concise}). Altrimenti traducilo in italiano concordando con il nome: \emph{``Mappa bilineare concisa''}.
+    \item \textbf{Riga 611}: \emph{``prododotto''} $\to$ \textbf{prodotto} (refuso).
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,49 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+
+\title{Explanation of the Rank Jump Phenomenon in Tensors}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Introduction}
+The image under consideration (taken from Landsberg's preprint) provides a geometric visualization of a fundamental difference between matrices (tensors of order 2) and higher-order tensors. Specifically, it illustrates how the true tensor rank can "jump up" when taking limits of sequences of tensors, a phenomenon that leads to the distinction between tensor rank and tensor border rank. 
+
+\section*{Notation and Geometric Setting}
+\begin{itemize}
+    \item $\hat{\sigma}_1^0$ denotes the set of tensors of rank 1. In a projective or affine space, the closure of this set forms an algebraic variety (the Segre variety). The curve in the figure serves as a conceptual 1-dimensional representation of $\hat{\sigma}_1^0$.
+    \item $\hat{\sigma}_r^0$ denotes the set of tensors of rank exactly $r$. 
+    \item A tensor has rank 2 (i.e., belongs to $\hat{\sigma}_2^0$) if it can be expressed as the sum of two rank-1 tensors. Geometrically, this implies that the point representing the tensor lies on a secant line connecting two points on the variety $\hat{\sigma}_1^0$.
+\end{itemize}
+
+\section*{Analysis of the Figure}
+The figure illustrates a limiting process that distinguishes border rank from true rank:
+\begin{enumerate}
+    \item \textbf{The Curve ($\hat{\sigma}_1^0$):} The solid curve represents the set of rank-1 tensors. A specific rank-1 tensor is highlighted on this curve and labeled as $a_1 \otimes b_1 \otimes c_1$.
+    \item \textbf{Secant Lines and Rank-2 Tensors ($\hat{\sigma}_2^0$):} We observe multiple lines drawn from $a_1 \otimes b_1 \otimes c_1$ intersecting the curve at other points (which are converging towards $a_1 \otimes b_1 \otimes c_1$). These are secant lines. By definition, any point on these secant lines can be formed as a linear combination of two rank-1 tensors, meaning it has rank at most 2. The dots shown on these secant lines represent a sequence of rank-2 tensors.
+    \item \textbf{The Tangent Line and the Limit Point ($T$):} As the second intersection points of the secant lines approach $a_1 \otimes b_1 \otimes c_1$, the sequence of secant lines converges to the \emph{tangent line} to the curve $\hat{\sigma}_1^0$ at $a_1 \otimes b_1 \otimes c_1$.
+    \item \textbf{The Rank Jump:} The sequence of dots (rank-2 tensors) converges to the limit point labeled $T$, which lies on this tangent line. Because $T$ is the limit of a sequence of rank-2 tensors, its \emph{border rank} is at most 2. However, for higher-order tensors, a tangent line to $\hat{\sigma}_1^0$ is not necessarily a secant line. Thus, $T$ does not generally lie on any secant line intersecting the curve at two distinct points. Consequently, $T$ cannot be written as the sum of two rank-1 tensors, meaning its true tensor rank is strictly greater than 2 (it is typically 3). The rank has "jumped up" in the limit.
+\end{enumerate}
+
+\section*{Comparison with Matrices}
+The text accompanying the figure notes a striking contrast with matrices. For matrices (order-2 tensors), the rank is lower semi-continuous, meaning the limit of a sequence of matrices of rank $\leq r$ always has rank $\leq r$. Geometrically, this happens because every point on a tangent line to the variety of rank-1 matrices is \emph{also} on an "honest" secant line. 
+
+To understand why this is mathematically true, consider a rank-1 matrix $X = u v^T$. The tangent space to the variety of rank-1 matrices at $X$ consists of matrices of the form $Y = u y^T + x v^T$ for arbitrary vectors $x$ and $y$. 
+Any point $T$ on the tangent line passing through $X$ in the direction of $Y$ can be written as a linear combination:
+\[ T = \alpha X + \beta Y = \alpha (u v^T) + \beta (u y^T + x v^T) \]
+We can rearrange this expression by grouping terms:
+\[ T = u (\alpha v^T + \beta y^T) + (\beta x) v^T \]
+This algebraic manipulation shows that $T$ can always be expressed as the sum of exactly two rank-1 matrices: $u (\alpha v^T + \beta y^T)$ and $(\beta x) v^T$. Therefore, the matrix rank of $T$ is at most 2. 
+
+Since $T$ has rank at most 2, it can be written as the sum of two rank-1 matrices, which geometrically means that $T$ lies on a secant line connecting two points on the variety of rank-1 matrices. Thus, a point like $T$ in the matrix setting is always on a secant line, and no "rank jump" occurs (both the border rank and the true rank are 2). 
+
+In contrast, for an order-3 tensor $X = u \otimes v \otimes w$, a tangent vector has the form $Y = x \otimes v \otimes w + u \otimes y \otimes w + u \otimes v \otimes z$. A point on the tangent line is a sum that, in general, cannot be algebraically grouped into fewer than three rank-1 tensors. Its true tensor rank is 3, but its border rank is 2 (since it lies on the tangent line, which is in the limit of secant lines). This is why the semi-continuity of rank fails for general tensors, making the matrix case a fortunate "miracle."
+
+\end{document}

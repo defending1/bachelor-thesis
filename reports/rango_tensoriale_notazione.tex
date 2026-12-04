@@ -1,0 +1,120 @@
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{geometry}
+\geometry{a4paper, margin=2.5cm}
+
+% Macro di servizio per la compilazione
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Rmsiz}{\mathbb{R}^{n_1 \times n_2 \times \dots \times n_d}}
+\newcommand{\miwc}{i_1, i_2, \dots, i_d}
+
+\title{Proposte per la Notazione del Rango Tensoriale}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Introduzione}
+Nel testo attuale del capitolo si osserva un'incongruenza nella notazione: i vettori vengono introdotti usando la lettera $a$ con il pedice ($a_1, \dots, a_n$), il prodotto tensore viene scritto usando $d$ fattori ($a_1 \otimes \dots \otimes a_d$) e, infine, nella scrittura in componenti si passa alla lettera $v$ con l'apice numerico ($v^1_{i_1} \dots$).
+
+Di seguito si presentano alcune opzioni per standardizzare gli indici in maniera rigorosa.
+
+\section*{Opzione 1 (Consigliata): Apici tra parentesi per i vettori}
+Questa è la notazione più utilizzata in algebra multilineare. L'apice tra parentesi identifica il vettore (evitando ambiguità con le potenze), mentre il pedice indica la componente.
+
+\textbf{Definizione dei vettori:} $v^{(1)} \in \R^{n_1}, \ldots, v^{(d)} \in \R^{n_d}$
+
+\textbf{Prodotto tensore e componenti:}
+In più dimensioni, il loro prodotto tensore è
+\begin{equation}
+	T = v^{(1)} \otimes v^{(2)} \otimes \cdots \otimes v^{(d)} \in \Rmsiz
+\end{equation}
+tale che la sua scrittura in componenti è
+\[
+	T_{\miwc} = v^{(1)}_{i_1} v^{(2)}_{i_2} \cdots v^{(d)}_{i_d} = \prod_{j=1}^d v^{(j)}_{i_j}
+\]
+
+\section*{Opzione 2: Uso delle parentesi per estrarre la componente}
+Se si preferisce mantenere il nome dei vettori con il pedice (es. $a_1, \dots, a_d$), si possono usare le parentesi tonde per estrarre formalmente la componente ed evitare i doppi pedici contigui.
+
+\textbf{Definizione dei vettori:} $a_1 \in \R^{n_1}, \ldots, a_d \in \R^{n_d}$
+
+\textbf{Prodotto tensore e componenti:}
+\begin{equation}
+	T = a_1 \otimes a_2 \otimes \cdots \otimes a_{d} \in \Rmsiz
+\end{equation}
+tale che la sua scrittura in componenti è
+\[
+	T_{\miwc} = (a_1)_{i_1} (a_2)_{i_2} \cdots (a_d)_{i_d} = \prod_{j=1}^d (a_j)_{i_j}
+\]
+
+\section*{Opzione 3: Doppia indicizzazione a pedice}
+Questa notazione è molto compatta ma può occasionalmente creare ambiguità, poiché il primo indice indica l'etichetta del vettore e il secondo la sua componente (simile alla notazione per gli elementi di una matrice).
+
+\textbf{Scrittura in componenti:}
+\[
+	T_{\miwc} = a_{1, i_1} a_{2, i_2} \cdots a_{d, i_d} = \prod_{j=1}^d a_{j, i_j}
+\]
+
+\section*{Collegamento tra Definizione Astratta e Coordinate}
+La scrittura in componenti del prodotto tensoriale deriva in modo naturale e rigoroso dalla definizione astratta di tensore di rango uno basata sugli spazi duali. 
+
+Nella tua definizione, l'azione del tensore sui covettori $\beta_j \in A_j^*$ è:
+\[
+    (a_1 \otimes \cdots \otimes a_d)(\beta_1, \ldots, \beta_d) = \beta_1(a_1) \cdots \beta_d(a_d)
+\]
+
+Per passare alle coordinate, consideriamo per ogni spazio vettoriale $A_j$ una base $\{e_k^{(j)}\}_{k=1}^{n_j}$. A questa scelta corrisponde univocamente una \emph{base duale} $\{ \varepsilon^k_{(j)} \}_{k=1}^{n_j}$ per lo spazio duale $A_j^*$, definita dalla proprietà $\varepsilon^i_{(j)}(e_k^{(j)}) = \delta^i_k$ (simbolo di Kronecker).
+
+La $i$-esima componente di un vettore $a_j \in A_j$ è proprio l'azione dell'$i$-esimo elemento della base duale sul vettore stesso:
+\[
+    (a_j)_{i} = \varepsilon^i_{(j)}(a_j)
+\]
+
+Per calcolare la generica componente $T_{i_1, \dots, i_d}$ del tensore $T = a_1 \otimes \dots \otimes a_d$, si valuta $T$ sugli elementi base del duale $\varepsilon^{i_1}_{(1)}, \dots, \varepsilon^{i_d}_{(d)}$. Usando la definizione astratta si ottiene:
+\[
+    T_{i_1, \dots, i_d} = T\left(\varepsilon^{i_1}_{(1)}, \ldots, \varepsilon^{i_d}_{(d)}\right) = (a_1 \otimes \cdots \otimes a_d)\left(\varepsilon^{i_1}_{(1)}, \ldots, \varepsilon^{i_d}_{(d)}\right)
+\]
+\[
+    = \varepsilon^{i_1}_{(1)}(a_1) \varepsilon^{i_2}_{(2)}(a_2) \cdots \varepsilon^{i_d}_{(d)}(a_d) = (a_1)_{i_1} (a_2)_{i_2} \cdots (a_d)_{i_d}
+\]
+
+Questa uguaglianza dimostra come l'azione del tensore sugli elementi delle basi duali restituisca esattamente la moltiplicazione scalare componente per componente, fornendo la giustificazione rigorosa per le definizioni di calcolo operativo.
+
+\subsection*{Esempi Pratici (Casi 2D e 3D)}
+
+\textbf{Caso $d=2$ (Matrici):}
+Siano $u \in \R^m$ e $v \in \R^n$. Il loro prodotto tensoriale $T = u \otimes v \in \R^{m \times n}$ (identificabile con una matrice) valutato su due elementi delle basi duali $\varepsilon^i$ e $\varepsilon^j$ diventa:
+\[
+    T_{i,j} = T(\varepsilon^i, \varepsilon^j) = (u \otimes v)(\varepsilon^i, \varepsilon^j) = \varepsilon^i(u) \varepsilon^j(v) = u_i v_j
+\]
+Questo corrisponde esattamente all'usuale prodotto esterno di vettori colonna $(uv^\top)_{i,j} = u_i v_j$, formalizzando il concetto espresso operativamente.
+
+\textbf{Caso $d=3$ (Tensori a 3 vie):}
+Per problemi come la moltiplicazione di matrici lavoriamo solitamente con tensori di ordine 3. Dati $u \in \R^m, v \in \R^n$ e $w \in \R^p$, valutando il tensore $T = u \otimes v \otimes w \in \R^{m \times n \times p}$ sulla base duale $\varepsilon^i, \varepsilon^j, \varepsilon^k$ abbiamo:
+\[
+    T_{i,j,k} = T(\varepsilon^i, \varepsilon^j, \varepsilon^k) = (u \otimes v \otimes w)(\varepsilon^i, \varepsilon^j, \varepsilon^k) = \varepsilon^i(u) \varepsilon^j(v) \varepsilon^k(w) = u_i v_j w_k
+\]
+Il principio resta identico: l'azione separata sui covettori genera direttamente il prodotto dei coefficienti per la singola cella del tensore numerico.
+
+\section*{Nota sui Duali e Notazione di Einstein}
+Se in seguito prevedi di usare la notazione tensoriale stretta (come il formalismo di Einstein in cui le entrate delle matrici sono $A_j^i$, con indici controvarianti in alto e covarianti in basso), è importante fare alcune precisazioni:
+\begin{itemize}
+    \item \textbf{Uso delle parentesi:} In algebra multilineare numerica (es. Kolda-Bader per la CP decomposition) le parentesi all'apice come $v^{(j)}$ vengono usate \emph{esplicitamente} per indicare che $j$ è un'etichetta e non un indice controvariante. Se volessi indicare la sua $i$-esima componente controvariante, dovresti scrivere $(v^{(j)})^i$. Questo però può appesantire molto la notazione.
+    \item \textbf{Sicurezza dell'Opzione 2:} Se temi ambiguità con lo spazio duale o con gli indici di riga/colonna, l'\textbf{Opzione 2} ($ (a_1)_{i_1} \cdots (a_d)_{i_d} $) diventa la scelta più sicura in assoluto. Isola chiaramente il nome del vettore, lasciando l'indice (in alto o in basso a seconda della covarianza) fuori dalla parentesi.
+    \item \textbf{Lettere diverse (per tensori di ordine basso):} Dato che il tuo progetto verte sul tensore della moltiplicazione di matrici (che ha ordine 3), una strada molto comune nella \emph{Algebraic Complexity Theory} (es. Landsberg) è usare direttamente lettere diverse per gli spazi: $T = a \otimes b \otimes c$, le cui componenti sono banali: $T_{i,j,k} = a_i b_j c_k$. 
+\end{itemize}
+
+\section*{Conclusioni}
+Alla luce delle future scelte notazionali:
+\begin{itemize}
+    \item Se non userai la notazione controvariante/covariante per i vettori, l'\textbf{Opzione 1} rimane la più elegante per il caso generale a $d$ dimensioni.
+    \item Se prevedi di introdurre $A_j^i$ e distinguere spazio e duale, l'\textbf{Opzione 2} è la più blindata e sicura contro ogni possibile fraintendimento.
+\end{itemize}
+
+\end{document}

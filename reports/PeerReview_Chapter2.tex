@@ -1,0 +1,49 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{bm}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{hyperref}
+
+\title{Peer Review: Capitolo 2 -- Unicità della fattorizzazione CP}
+\author{Revisione a cura di Antigravity}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Panoramica}
+Il Capitolo 2 affronta il tema dell'unicità della fattorizzazione CP di tensori, partendo dalle differenze sostanziali rispetto al caso matriciale e introducendo concetti fondamentali come la posizione generale e il rango di Kruskal (k-rango). Successivamente, il capitolo culmina con l'enunciato e la complessa dimostrazione del Teorema di Kruskal per tensori del terzo ordine, supportato da lemmi cruciali come il \emph{permutation lemma}. La struttura è logica e l'esposizione è rigorosa.
+
+\section{Punti di forza}
+\begin{itemize}
+    \item \textbf{Chiarezza espositiva:} L'introduzione al k-rango e la differenza rispetto all'unicità per matrici (che richiede $r=1$) sono presentate in modo intuitivo e molto chiaro.
+    \item \textbf{Cura delle dimostrazioni:} Aver sviscerato la dimostrazione geometrica di Landsberg per il Teorema di Kruskal è un ottimo lavoro di sintesi. I lemmi preparatori (come quello sui tensori ``concise'') alleggeriscono efficacemente il carico della dimostrazione principale.
+\end{itemize}
+
+\section{Questioni matematiche e di merito (Commenti maggiori)}
+\begin{itemize}
+    \item \textbf{Definizione di essenziale unicità (Coordinate vs Astratta):} Nella seconda definizione (in coordinate), si scrive che $U_j = \tilde{U}_j D_j P$, mentre nel \emph{Remark} successivo si adotta la notazione $\tilde{A} = A P^{-1} D_A^{-1}$. Dal punto di vista algebrico sono compatibili (essendo le inverse di matrici di permutazione e diagonali ancora matrici di quel tipo), ma per il lettore risulterebbe più scorrevole adottare una convenzione visiva coerente in tutto il capitolo o esplicitare formalmente che $P$ è ortogonale ($P^{-1} = P^\top$).
+    
+    \item \textbf{Giustificazione delle dimensioni di $M$ (Lemma 1):} Riguardo al commento nel codice \texttt{\textbackslash todo\{questo va motivato?\}} per la matrice $M = B \odot C$: sì, è opportuno motivarlo brevemente. Basterà aggiungere mezza riga ricordando che, poiché si sta supponendo $r = \bm{a}$, e le matrici dei fattori $B$ e $C$ hanno rispettivamente dimensioni $\bm{b} \times \bm{a}$ e $\bm{c} \times \bm{a}$ (con $\bm{b}=\bm{a}$ e $\bm{c}=\bm{a}$), il loro prodotto di Khatri-Rao produce una matrice di dimensione $(\bm{b}\bm{c}) \times \bm{a}$, ovvero $\bm{a}^2 \times \bm{a}$. Questo scioglie ogni dubbio.
+    
+    \item \textbf{Dimostrazione del \emph{permutation lemma} per induzione inversa:} Il commento \texttt{\textbackslash todo\{HO provato a riscrivere l'induzione inversa...\}} si riferisce alla chiarezza del ragionamento. La logica della dimostrazione per induzione discendente, a partire dagli iperpiani (dimensione $\bm{w}-2$) fino ad arrivare ai punti (dimensione 0), è scritta bene e fila. Si consiglia solo di snellire un po' l'incipit del paragrafo, focalizzandosi sul fatto che si assume l'ipotesi per i sottospazi di dimensione $k+1$ per dimostrarla su quelli di dimensione $k$. Rimuovi le note personali.
+    
+    \item \textbf{Notazione dell'ordine dei tensori ($n$ vs $d$):} Nelle prime sezioni si parla di tensori di ordine generico $d$ (es. $A_1 \otimes \dots \otimes A_d$), ma nella definizione di \emph{Concise tensor} si introduce all'improvviso l'ordine $n$ ($A_1 \otimes \dots \otimes A_n$). Nella successiva Proposizione 3, si torna all'indice $d$. Uniformare la notazione (preferibilmente usando sempre $d$) eviterà fraintendimenti, considerando che $n$ spesso denota la dimensione dello spazio.
+\end{itemize}
+
+\section{Stile, chiarezza e note minori}
+\begin{itemize}
+    \item \textbf{Comandi \texttt{\textbackslash todo}:} Ricordati di rimuovere dal file finale tutti i richiami di lavoro (come \texttt{\textbackslash todo\{Nuovo!\}} a riga 237, \texttt{\textbackslash todo\{Refactored!!\}} a riga 363 e la nota sulla sistemazione della figura \texttt{\textbackslash todo\{la figura va sistemata, lo farò alla fine\}} a riga 720).
+    \item \textbf{Esplicitare indici negli insiemi:} Quando vengono introdotti insiemi del tipo $\mathcal{S}_A = \{[u_i]\}$, è meglio precisare sempre il range (es. per $i=1,\dots,r$) per assoluta precisione formale.
+    \item \textbf{Autovettori e diagonalizzabilità (Proposizione 1):} Quando dimostri che $T(\gamma_1)T(\gamma_2)^{-1}$ è diagonalizzabile, affermi che gli autovettori sono univocamente determinati a meno di permutazione e riscalamento. Sarebbe opportuno ricordare esplicitamente, nello stesso punto, che ciò accade proprio perché \emph{gli autovalori sono distinti} (come verificato nel punto ii), garantendo così che gli autospazi abbiano dimensione 1. L'argomentazione c'è, ma compattare l'informazione migliora l'efficacia.
+    \item \textbf{Ortografia:} Controlla il termine ``cioé''; l'ortografia corretta richiede l'accento grave (``cioè'').
+    \item \textbf{Complementare insiemistico:} Nella dimostrazione del Lemma 2 utilizzi $C^{\mathsf{c}}$ per indicare il complementare. È una notazione accettabile, ma valuta se in un contesto di algebra (dove $\mathsf{c}$ potrebbe confondersi con uno scalare o una dimensione) non sia preferibile $C^c$ o semplicemente operare in termini di differenze insiemistiche.
+\end{itemize}
+
+\section{Conclusione}
+Il capitolo risulta matematicamente solido e strutturato con attenzione. Sistemando i passaggi minori segnalati, rimuovendo le note \texttt{todo} e uniformando la notazione, il testo risulterà molto professionale e maturo per una stesura finale di tesi. Ottimo lavoro!
+
+\end{document}

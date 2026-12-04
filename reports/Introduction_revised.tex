@@ -1,0 +1,43 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+
+\title{Explanation of the Rank Jump Phenomenon in Tensors}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Le decomposizioni tensoriali ricorrono in numerose aree scientifiche in cui è necessario modellare le componenti di sistemi complessi tramite fattori semplici. Nell'ambito medico della psicometria, ad esempio, sono state impiegate per studiare gli impulsi cerebrali [311, 71, 158], in particolare per individuare l'area del cervello di un paziente in cui è in atto una crisi epilettica, o per la diagnosi e la gestione degli ictus; sempre in medicina, trovano applicazione nell'interpretazione delle immagini di risonanza magnetica (vedi ad esempio e relative reference). Sono inoltre utilizzate nell'elaborazione di immagini per alcune tecniche di compressione, nell'analisi dei dati in generale \todo{reference} e in discipline come la geologia \todo{ref}. Nell'analisi numerica, infine, si impiegano spesso per approssimare funzioni di $ n $ variabili tramite una somma finita di prodotti di funzioni in una sola variabile \todo{reference}.
+
+In molte di queste applicazioni è cruciale poter garantire l'unicità della decomposizione, in modo da identificare univocamente le componenti del modello reale. In questo elaborato studiamo la decomposizione di un tensore di rango $ r $ come somma di $ r $ tensori di rango uno, nota come \textit{Canonical Polyadic Decomposition} (abbreviata in decomposizione CP), chiamata anche PARAFAC (da ``parallel factor analysis'') o CANDECOMP (da ``canonical decomposition'').
+
+Dimostreremo l'unicità di tale decomposizione sotto opportune ipotesi di indipendenza dei fattori, un risultato noto come Teorema di Kruskal. A tal fine, introdurremo i concetti di unicità di una decomposizione e di indipendenza dei fattori (il cosiddetto $ k $-rango). Esploreremo poi due applicazioni modellistiche in cui la garanzia di unicità è indispensabile: la prima è la spettroscopia fluorescente (dalla chemiometria), in cui la decomposizione di un tensore che rappresenta una serie di misurazioni su un campione permette di recuperare la concentrazione delle sostanze chimiche; la seconda è la \textit{blind deconvolution} (dall'analisi dei segnali), dove la decomposizione consente di localizzare la posizione di utenti che trasmettono messaggi a delle antenne.
+
+Successivamente, passeremo allo studio della complessità aritmetica della moltiplicazione tra matrici, modellando l'algoritmo di moltiplicazione tramite la decomposizione CP di rango $ r $. Dimostreremo la corrispondenza tra il rango della decomposizione e la complessità ottima del prodotto matriciale. Per fornire stime più accurate di tale complessità, analizzeremo gli algoritmi di moltiplicazione approssimati, che richiedono un numero inferiore di moltiplicazioni al costo di un maggiore errore algoritmico.
+
+Questo elaborato è strutturato come segue:
+
+Nel Capitolo~\ref{chp:tensors_intro} introdurremo i tensori e i relativi spazi. Definiremo la fattorizzazione CP e i relativi metodi di calcolo, discutendone alcune caratteristiche fondamentali che la differenziano dalle matrici, come il \textit{border rank}, il rango tipico e il rango massimo. Presenteremo inoltre un metodo numerico per calcolare la fattorizzazione CP, chiamato algoritmo \textit{Alternating Least Squares} (ALS). La trattazione è riadattata da Ballard e Kolda~\cite{BK25}.
+
+Nel Capitolo~\ref{cp:cp_uniqueness} definiremo l'unicità di una fattorizzazione e il \textit{Kruskal rank} per dimostrare il Teorema di Kruskal, che afferma l'unicità della fattorizzazione CP di un tensore a tre indici. Enunceremo il risultato per tensori $ n $-dimensionali e osserveremo che esso non è valido nel caso delle matrici. Esporremo infine una versione modernizzata, a cura di Landsberg~\cite{landsberg2011tensors}, della dimostrazione originale di Kruskal~\cite{KRUSKAL197795} in dimensione tre.
+
+Nel Capitolo~\ref{chp:matmul} sposteremo il focus sulla complessità della moltiplicazione matriciale attraverso gli algoritmi veloci. Introdurremo l'esponente ottimo di moltiplicazione $ \omega $ e un modello computazionale per calcolarlo. Osserveremo che la moltiplicazione tra matrici, vista come mappa bilineare, può essere rappresentata da un tensore, il quale verrà poi messo in corrispondenza con un algoritmo per valutare il prodotto in funzione delle entrate del tensore stesso. Dimostreremo la corrispondenza tra il rango di un tensore, il numero di moltiplicazioni di un algoritmo e l'esponente ottimo, fornendo alcune stime su quest'ultimo. Deriveremo un esempio di algoritmo di moltiplicazione approssimato partendo da quello classico, in cui potremo osservare il fenomeno del \textit{border rank}. Al termine accenneremo all'errore algorigmico dei metodi veloci e confronteremo numericamente l'andamento dell'errore degli algoritmi esatti rispetto a quelli approssimati. Le fonti di questo capitolo si collocano all'intersezione tra analisi numerica~\cite{BK25}, teoria della complessità algebrica~\cite{burgisser2013algebraic} e geometria algebrica~\cite{landsberg2011tensors, landsberg2015geometry, cw90}.
+
+Nel Capitolo~\ref{chp:cp_applications} illustreremo alcune applicazioni modellistiche della CP attraverso due esperimenti numerici: il recupero della concentrazione di sostanze chimiche in un composto (spettroscopia fluorescente) e la ricostruzione di segnali (\textit{cocktail party problem}). In entrambe le applicazioni l'unicità della decomposizione giocherà un ruolo fondamentale.
+
+Come evidenziato da Landsberg\todo{cite}, nell'ambito del calcolo tensoriale avviene uno ``scontro di culture'', in cui confluiscono risultati teorici ottenuti da studiosi delle applicazioni scientifiche (es. psicometria, chemiometria, neurologia), analisti numerici, teorici della complessità e geometri algebrici. Poiché in questi settori le notazioni differiscono in modo sostanziale, abbiamo cercato di mantenere il punto di vista dell'analisi numerica, senza appesantire eccessivamente il testo con la notazione tipica dell'algebra multilineare.
+% Risposta al tuo \todo: Sì, ti consiglio vivamente di lasciare questo paragrafo! Contestualizza molto bene il motivo per cui hai scelto un certo tipo di notazione.
+
+Le sperimentazioni dei Capitoli~\ref{chp:tensors_intro} e~\ref{chp:cp_applications} sono state sviluppate in Python utilizzando le librerie Numpy, Scipy e Tensorly; il codice sorgente è disponibile all'indirizzo \todo{inserire link repo Python}. L'esperimento del Capitolo~\ref{chp:matmul} è stato invece implementato in Rust come parte di un progetto sviluppato per il corso di Laboratorio Computazionale, ed è reperibile all'indirizzo \todo{inserire link repo Rust}.
+
+Molte figure sono state ispirate dal testo di Ballard e Kolda~\cite{BK25} e riprodotte tramite TikZ. I grafici, infine, sono stati generati utilizzando Matplotlib e la libreria Scienceplots~\cite{SciencePlots}.

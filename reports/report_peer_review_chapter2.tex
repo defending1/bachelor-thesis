@@ -1,0 +1,333 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,listings}
+
+% Colors
+\definecolor{primaryBlue}{RGB}{24, 75, 140}
+\definecolor{accentTeal}{RGB}{0, 128, 128}
+\definecolor{bgBox}{RGB}{245, 248, 252}
+\definecolor{bgWarn}{RGB}{254, 243, 242}
+\definecolor{borderWarn}{RGB}{220, 38, 38}
+\definecolor{bgSuccess}{RGB}{240, 253, 244}
+\definecolor{borderSuccess}{RGB}{22, 163, 74}
+\definecolor{codeBg}{RGB}{248, 249, 250}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primaryBlue,
+    citecolor=accentTeal,
+    urlcolor=primaryBlue
+}
+
+% Custom boxes
+\newtcolorbox{majorcritbox}[1]{
+    colback=bgWarn,
+    colframe=borderWarn,
+    fonttitle=\bfseries\color{white},
+    coltitle=white,
+    title={#1},
+    boxrule=1pt,
+    arc=2.5mm,
+    breakable
+}
+
+\newtcolorbox{suggestionbox}[1]{
+    colback=bgSuccess,
+    colframe=borderSuccess,
+    fonttitle=\bfseries\color{white},
+    coltitle=white,
+    title={#1},
+    boxrule=1pt,
+    arc=2.5mm,
+    breakable
+}
+
+\newtcolorbox{infobox}[1]{
+    colback=bgBox,
+    colframe=primaryBlue,
+    fonttitle=\bfseries\color{white},
+    coltitle=white,
+    title={#1},
+    boxrule=1pt,
+    arc=2.5mm,
+    breakable
+}
+
+% Listings setup
+\lstset{
+    backgroundcolor=\color{codeBg},
+    basicstyle=\small\ttfamily,
+    breaklines=true,
+    frame=single,
+    rulecolor=\color{gray!40},
+    keywordstyle=\color{primaryBlue}\bfseries,
+    commentstyle=\color{gray},
+    stringstyle=\color{accentTeal},
+    showstringspaces=false
+}
+
+% Math shortcuts
+\newcommand{\defeq}{\coloneqq}
+\newcommand{\nnz}{\operatorname{nnz}}
+\newcommand{\krk}[1]{\operatorname{k-rk}\left(#1\right)}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\s}{\mathcal{S}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\bm}[1]{\mathbf{#1}}
+\newcommand{\angb}[1]{\left\langle #1 \right\rangle}
+\newcommand{\Id}{\mathrm{Id}}
+
+\title{\textbf{\LARGE Relazione di Peer Review}\\
+\Large Valutazione Critica e Guida alla Revisione\\
+\large \textit{Capitolo 2: Unicità della fattorizzazione CP}}
+\author{\textbf{Alberto Defendi} --- Corso di Laurea in Matematica}
+\date{17 Agosto 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{infobox}{Metadati della Revisione}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{File sorgente esaminato:} \texttt{Sources/Chapter2/Chapter2.tex}
+    \item \textbf{Argomento centrale:} Teorema di unicità di Kruskal per tensori 3-dimensionali e $n$-dimensionali, Permutation Lemma di Landsberg.
+    \item \textbf{Obiettivo del report:} Fornire un riscontro metodologico, evidenziare errori matematici da correggere, risolvere i \texttt{\textbackslash todo} aperti e proporre miglioramenti stilistici e notazionali.
+\end{itemize}
+\end{infobox}
+
+\tableofcontents
+\newpage
+
+\section{Sintesi e Quadro Generale del Capitolo}
+
+Il Capitolo 2 affronta uno dei temi più fecondi e caratterizzanti dell'algebra multilineare moderna: l'\textbf{unicità essenziale della decomposizione Canonical Polyadic (CP)} di un tensore. A differenza delle matrici (per le quali una decomposizione di rango $r \ge 2$ ammette infinite scritture non banali), i tensori di ordine $d \ge 3$ godono di proprietà di unicità non appena i fattori soddisfano opportune condizioni di indipendenza lineare estesa (\emph{Kruskal rank}).
+
+La scelta metodologica adottata dall'Autore consiste nel seguire l'elegante approccio geometrico proposto da \textbf{J.~M.~Landsberg (2011)}, basato sul \emph{Permutation Lemma} in spazi proiettivi. Questo approccio sintetizza l'originaria dimostrazione combinatoria di Kruskal (1977, 40 pagine) e le successive rielaborazioni di Stegeman-Sidiropoulos e Rhodes, offrendo un quadro concettuale molto chiaro e geometricamente intuitivo.
+
+\subsection{Punti di Forza Riscontrati}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item \textbf{Valore formativo e rigore dell'approccio geometrico:} L'uso degli iperpiani proiettivi e della dualità rende i passaggi di conteggio e di intersezione geometrica visivamente interpretabili.
+    \item \textbf{Articolazione della dimostrazione:} La divisione logica della dimostrazione del Teorema di Kruskal in due tappe fondamentali (prima l'identificazione dei supporti proiettivi $\mathcal{S}_C = \tilde{\mathcal{S}}_C$, e successivamente l'annullamento delle permutazioni non banali $\sigma = \tau = \Id$) è chiara e didatticamente efficace.
+    \item \textbf{Presenza di supporti grafici:} L'inclusione della figura esplicativa delle proiezioni proiettive aiuta a seguire i dettagli della dimostrazione induttiva del \emph{Permutation Lemma}.
+\end{enumerate}
+
+---
+
+\section{Criticità Maggiori e Correzioni Matematiche Sostanziali}
+
+\begin{majorcritbox}{1. Formula Errata nel Teorema per Tensori di Ordine $n$ (Teorema 2.9, riga 116)}
+Nel Teorema 2.9 la formula per l'unicità di un tensore a $n$ vie (Sidiropoulos \& Bro, 2000) è riportata come:
+\begin{equation*}
+   r \le \frac{1}{2} \left(\sum_{i=1}^r \krk{\s_{A_k}} \right) - 1.
+\end{equation*}
+Questo enunciato presenta due errori sostanziali:
+\begin{enumerate}
+    \item \textbf{Indici errati:} L'indice di sommatoria varia su $i=1,\ldots,r$ invece di sommare sugli $n$ spazi $k=1,\ldots,n$.
+    \item \textbf{Costante non corretta:} La condizione generale per tensori di ordine $n$ è:
+    \begin{equation}
+        \sum_{k=1}^n \krk{\s_{A_k}} \ge 2r + (n - 1) \iff r \le \frac{1}{2}\left( \sum_{k=1}^n \krk{\s_{A_k}} - (n - 1) \right).
+    \end{equation}
+    Per $n=3$, essa restituisce la classica disequazione di Kruskal $r \le \frac{1}{2}(\krk{\s_{A_1}} + \krk{\s_{A_2}} + \krk{\s_{A_3}}) - 1$. Per $n > 3$, la costante da sottrarre è $(n-1)$.
+\end{enumerate}
+\end{majorcritbox}
+
+\begin{majorcritbox}{2. Definizione dell'Annullatore di un Sottospazio (riga 38)}
+Nel testo si definisce l'annullatore di $U \subseteq V$ come:
+\begin{equation*}
+    U^\perp = \{\alpha \in V^* \mid \alpha(u) = 0, \, \forall u \in U\} = \bigcap_{\alpha \in V^*} \alpha^\perp.
+\end{equation*}
+L'ultima uguaglianza è errata: $\alpha^\perp = \ker(\alpha) \subseteq V$ è un iperpiano in $V$. L'intersezione di tutti gli iperpiani $\alpha^\perp$ al variare di $\alpha \in V^*$ darebbe $\{0\} \subset V$, e non un sottospazio del duale $V^*$.
+
+\textbf{Correzione:}
+\begin{equation}
+    U^\perp \defeq \{\alpha \in V^* \mid \alpha(u) = 0, \, \forall u \in U\} = \bigcap_{u \in U} \ker(\mathrm{ev}_u) \subseteq V^*.
+\end{equation}
+\end{majorcritbox}
+
+\begin{majorcritbox}{3. Falsa Uguaglianza sul Rango e Disuguaglianza di Sylvester (righe 346--352)}
+A riga 350 si legge:
+\begin{equation*}
+    \rank(T(h)) = \min \{\dim \angb{u_\sigma}, \dim \angb{v_{\sigma}}\} \ge \dim \angb{u_\sigma} + \dim \angb{v_\sigma} - S.
+\end{equation*}
+L'uguaglianza $\rank(T(h)) = \min\{\dots\}$ è \textbf{falsa in generale} (il rango di una combinazione lineare di matrici o prodotti tensoriali può essere strettamente inferiore al minimo delle dimensioni degli spazi generati dalle colonne/righe).
+
+Tuttavia, la \textbf{disuguaglianza} $\rank(T(h)) \ge \dim \angb{u_\sigma} + \dim \angb{v_\sigma} - S$ è corretta ed è conseguenza diretta della \textbf{disuguaglianza di Sylvester sul rango del prodotto di matrici}:
+\begin{itemize}
+    \item Rappresentando $T(h) = \sum_{\sigma=1}^S h(w_\sigma) (u_\sigma \otimes v_\sigma) \in A \otimes B \cong \R^{\bm{a} \times \bm{b}}$ in coordinate come prodotto matriciale:
+    \begin{equation*}
+        T(h) = U_S D V_S^\top,
+    \end{equation*}
+    dove $U_S = [u_1, \ldots, u_S] \in \R^{\bm{a} \times S}$, $V_S = [v_1, \ldots, v_S] \in \R^{\bm{b} \times S}$ e $D = \operatorname{diag}(h(w_1), \ldots, h(w_S))$ è invertibile ($S \times S$).
+    \item Applicando la disuguaglianza di Sylvester $\rank(XY) \ge \rank(X) + \rank(Y) - k$ (con $k=S$):
+    \begin{equation}
+        \begin{aligned}
+        \rank(T(h)) = \rank(U_S D V_S^\top) &\ge \rank(U_S D) + \rank(V_S^\top) - S \\
+        &= \dim\angb{u_\sigma}_{\sigma=1}^S + \dim\angb{v_\sigma}_{\sigma=1}^S - S.
+        \end{aligned}
+    \end{equation}
+\end{itemize}
+Questo argomento risponde e sana contestualmente i due \texttt{\textbackslash todo} presenti alle righe 346 e 347 (\textit{``ha un nome?''}, \textit{``l'ultima va giustificata?''}).
+\end{majorcritbox}
+
+\begin{majorcritbox}{{4. Argomento di Indipendenza Lineare nella Prop. 2.17 (Tensori concisi, righe 210--214)}}
+Nella dimostrazione della Proposizione 2.17 si afferma che i prodotti decomponibili $u_{2j}' \otimes \cdots \otimes u_{nj}'$ devono essere linearmente indipendenti in $A_2' \otimes \cdots \otimes A_n'$ altrimenti $T$ avrebbe rango $< r$. 
+Questa deduzione non è automatica: tensori semplici possono essere linearmente dipendenti anche se il rango del tensore complessivo è $r$ (in particolare se $r > \dim(A_2')$).
+
+\textbf{Strategia consigliata:} Conviene proiettare sul fattore complementare $A_1''$. Poiché $T \in A_1' \otimes A_2 \otimes \cdots \otimes A_n$, per ogni forma lineare $\alpha \in (A_1')^\perp \subseteq A_1^*$ la contrazione multilineare $\alpha(T)$ è nulla. Applicando $\alpha$ alla scrittura minima $\sum_{j=1}^r u_{1j} \otimes \cdots \otimes u_{nj}$, si ottiene $\sum_{j=1}^r \alpha(u_{1j}) (u_{2j} \otimes \cdots \otimes u_{nj}) = 0$, che permette di dedurre $\alpha(u_{1j}) = 0$ per ogni $\alpha \in (A_1')^\perp$, da cui $u_{1j} \in A_1'$.
+\end{majorcritbox}
+
+\begin{majorcritbox}{5. Cambio di Verso nel Passo Finale del Permutation Lemma (righe 291--300)}
+Nel passaggio finale della dimostrazione del Lemma di permutazione si ottiene:
+\begin{equation*}
+    (1 - \#\{M_{\alpha}\})\#(\s \cap L) \le (1 - \#\{M_{\alpha}\})\#(\tilde{\s} \cap L).
+\end{equation*}
+Per concludere che $\#(\s \cap L) \ge \#(\tilde{\s} \cap L)$, \textbf{è indispensabile esplicitare che $(1 - \#\{M_\alpha\}) < 0$} (poiché ci sono almeno due piani distinti contenenti $L$, quindi $\#\{M_\alpha\} \ge 2$). Dividendo per un numero strettamente negativo, il verso della disuguaglianza si inverte.
+\end{majorcritbox}
+
+---
+
+\section{Risoluzione Dettagliata dei \texttt{\textbackslash todo}}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l p{3.6cm} X}
+\toprule
+\textbf{Riga} & \textbf{Argomento \texttt{TODO}} & \textbf{Soluzione e Spiegazione Tecnica} \\
+\midrule
+\textbf{16} & Definizione coordinate-free di essenziale unicità & Definire l'unicità tramite la coincidenza dei multinsiemi dei punti proiettivi $\{ ([u_{1i}], \dots, [u_{di}]) \}_{i=1}^r \subset \PP(A_1) \times \dots \times \PP(A_d)$, oppure tramite l'azione del gruppo di permutazioni e riscalamenti $\mathfrak{S}_r \ltimes (\K^\times)^{d-1}$. \\
+\addlinespace
+\textbf{25} & Remark su significato essenziale unicità & Spiegare che riscalare i singoli vettori con prodotto degli scalari pari a $1$ o riordinare gli addendi lascia inalterato il tensore; tali ambiguità sono le uniche possibili quando vale la condizione di Kruskal. \\
+\addlinespace
+\textbf{61} & Perché le matrici non hanno rango unico per $r \ge 2$ & Se $M = AB^\top$, per qualsiasi $X \in \mathrm{GL}_r(\R)$ si ha $M = (AX)(BX^{-\top})^\top$. Per $r \ge 2$, $\mathrm{GL}_r(\R)$ contiene infinite matrici non banali (non diagonali né permutative). \\
+\addlinespace
+\textbf{169} & Mantenere la definizione di \emph{concise} & Sì, la definizione per sottospazi $A_i' \subsetneq A_i$ è lo standard rigoroso (Landsberg). Il Remark informale completa l'intuizione. \\
+\addlinespace
+\textbf{343} & Spiegare $\#(\tilde{\s}_C \not\subset H) \ge \rank(T(h))$ & Valutando $T = \sum_{j=1}^r \tilde{u}_j \otimes \tilde{v}_j \otimes \tilde{w}_j$ su $h \in \hat{H}^\perp$, i termini con $\tilde{w}_j \in \hat{H}$ si annullano ($h(\tilde{w}_j)=0$). Restano solo $\#(\tilde{\s}_C \not\subset H)$ addendi di rango 1 in $A \otimes B$. Poiché il rango è subadditivo, $\rank(T(h)) \le \#(\tilde{\s}_C \not\subset H)$. \\
+\addlinespace
+\textbf{435} & Esistenza dell'iperpiano separatore $\hat{H}_S$ & Poiché $\#T \le \krk{\s_B}-1$, i vettori $\{v_t\}_{t \in T}$ sono indipendenti e il loro span ha dimensione $< \bm{b}-1$. Completando a base escludendo $v_{s_0}$ si ottiene l'iperpiano richiesto. \\
+\bottomrule
+\end{tabularx}
+\caption{Quadro sinottico dei \texttt{\textbackslash todo} e relative soluzioni.}
+\end{table}
+
+---
+
+\section{Registro Puntuale dei Refusi Tipografici e Notazionali}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l p{4.2cm} p{4.5cm} X}
+\toprule
+\textbf{Riga} & \textbf{Testo Attuale} & \textbf{Testo Corretto} & \textbf{Natura del Refuso} \\
+\midrule
+\textbf{13} & \texttt{\$ 3\$-dimensionale} & \texttt{\$3\$-dimensionale} & Spaziatura matematica errata. \\
+\textbf{22} & \detokenize{\tilde{U_j}D_jP} & \detokenize{\tilde{U}_j D_j P} & Graffe scorrette nel pedice. \\
+\textbf{33--34} & $\angb{v_1,\dots,v_p} \in V$ & $\angb{v_1,\dots,v_p} \subseteq V$ & Sottospazio, non elemento. \\
+\textbf{40} & $\pi \colon V \to \PP(V)$ & $\pi \colon V \setminus \{0\} \to \PP(V)$ & Il vettore nullo non appartiene al dominio. \\
+\textbf{45} & \textit{sottonsieme} & \textit{sottoinsieme} & Refuso ortografico. \\
+\textbf{61} & \textit{ricodotto} & \textit{ricondotto} & Refuso ortografico. \\
+\textbf{71} & $\s_C = \{[w_i]\} \in \PP C$ & $\s_C = \{[w_i]\} \subset \PP C$ & Inclusione insiemistica. \\
+\textbf{84} & \textit{r-posizione} & $r$-posizione & Mancanza ambiente matematico. \\
+\textbf{136} & \textit{Inoltre, il la condizione} & \textit{Inoltre, la condizione} & Articolo doppio. \\
+\textbf{141} & \textit{permuation lemma} & \textit{permutation lemma} & Refuso in titolo. \\
+\textbf{153} & $\nnz(\tilde{M}x)$ & $\nnz(\tilde{M}^\top x)$ & Manca trasposizione. \\
+\textbf{161} & \textit{un tensore} & \textit{Un tensore} & Lettera minuscola a inizio frase. \\
+\textbf{163} & $A_1' \otimes A_2 \otimes \ldots A_n$ & $A_1' \otimes A_2 \otimes \dots \otimes A_n$ & Manca simbolo tensore. \\
+\textbf{201} & \textit{ai rispettivi di sottospazi} & \textit{ai rispettivi sottospazi} & Sintassi incoerente. \\
+\textbf{244} & $\bm{w}-2\text{ piani}$ & $\bm{w}-2$ & Ripetizione parola ``piani''. \\
+\textbf{248} & \textit{proprità} & \textit{proprietà} & Refuso ortografico. \\
+\textbf{254} & \textit{ed altri punti} & \textit{e altri punti} & D eufonica non necessaria. \\
+\textbf{355} & $\krk{S_B}$ & $\krk{\s_B}$ & Font matematico incoerente. \\
+\textbf{355} & \textit{per la prima, ad esempio.} & \textit{(frase tronca)} & Completare la frase. \\
+\textbf{377} & \textit{stime troate} & \textit{stime trovate} & Refuso ortografico. \\
+\textbf{388} & $\s_c$ & $\s_C$ & Lettera minuscola nel pedice. \\
+\textbf{469} & $\dots + \krk{\s_B} + \krk{\s_A}$ & $\dots + \krk{\s_B} + \krk{\s_C}$ & Ripetuto $\s_A$ anziché $\s_C$. \\
+\textbf{481} & \textit{fattorizzazine} & \textit{fattorizzazione} & Refuso ortografico. \\
+\bottomrule
+\end{tabularx}
+\caption{Elenco puntuale dei refusi riscontrati nel sorgente \LaTeX.}
+\end{table}
+
+---
+
+\newpage
+\section{Snippet e Riformulazioni Suggerite per \texttt{Chapter2.tex}}
+
+\begin{suggestionbox}{Definizione di Essenziale Unicità (Coordinate-Free e con Matrici)}
+\begin{lstlisting}[language=TeX]
+\begin{definition}[Essenziale unicita della fattorizzazione CP]
+  Sia $T \in A_1 \otimes \cdots \otimes A_d$ un tensore di rango $r$. 
+  Una decomposizione CP $T = \sum_{i=1}^r u_{1i} \otimes \cdots \otimes u_{di}$ 
+  e detta \emph{essenzialmente unica} se per ogni altra decomposizione di 
+  rango $r$, $T = \sum_{i=1}^r \tilde{u}_{1i} \otimes \cdots \otimes \tilde{u}_{di}$, 
+  esistono una permutazione $\pi \in \mathfrak{S}_r$ e scalari non nulli 
+  $\lambda_{ji} \in \K$ tali che:
+  \begin{equation}
+    \tilde{u}_{ji} = \lambda_{ji} u_{j,\pi(i)} \quad \forall j \in \{1,\dots,d\}, 
+    \, \forall i \in \{1,\dots,r\},
+  \end{equation}
+  con la condizione di compatibilita $\prod_{j=1}^d \lambda_{ji} = 1$ 
+  per ogni $i \in \{1,\dots,r\}$.
+  
+  In coordinate, rappresentando i fattori tramite matrici 
+  $U_j = [u_{j1} \mid \cdots \mid u_{jr}]$, cio equivale all'esistenza di una 
+  matrice di permutazione $P \in \R^{r \times r}$ e matrici diagonali invertibili 
+  $D_1, \ldots, D_d \in \R^{r \times r}$ tali che $D_1 D_2 \cdots D_d = I$ e 
+  $U_j = \tilde{U}_j D_j P$ per ogni $j=1,\ldots,d$.
+\end{definition}
+\end{lstlisting}
+\end{suggestionbox}
+
+\begin{suggestionbox}{Giustificazione Rigorosa del Rango di $T(h)$ (Sylvester)}
+\begin{lstlisting}[language=TeX]
+Valutando $T$ nel funzionale $h \in \hat{H}^\perp \subset C^* \setminus \{0\}$, 
+otteniamo $T(h) = \sum_{\sigma=1}^S h(w_\sigma) (u_\sigma \otimes v_\sigma) \in A \otimes B$. 
+Poiche per la seconda decomposizione si ha analogamente 
+$T(h) = \sum_{j : \tilde{w}_j \notin \hat{H}} h(\tilde{w}_j)(\tilde{u}_j \otimes \tilde{v}_j)$, 
+e tale somma contiene esattamente $\#(\tilde{\s}_C \not\subset H)$ addendi 
+di rango 1, per la subadditivita del rango matriciale deduciamo:
+\begin{equation*}
+  \#(\tilde{\s}_C \not\subset H) \ge \rank(T(h)).
+\end{equation*}
+D'altra parte, esprimendo $T(h) \in A \otimes B \cong \R^{\bm{a} \times \bm{b}}$ 
+come prodotto matriciale $T(h) = U_S D V_S^\top$ con $U_S = [u_1,\ldots,u_S]$, 
+$V_S = [v_1,\ldots,v_S]$ e $D = \operatorname{diag}(h(w_1),\ldots,h(w_S))$ 
+diagonale invertibile di ordine $S$, per la disuguaglianza di Sylvester 
+sul rango del prodotto si ha:
+\begin{equation*}
+  \begin{aligned}
+    \rank(T(h)) = \rank(U_S D V_S^\top) 
+    &\ge \rank(U_S D) + \rank(V_S^\top) - S \\
+    &= \dim \angb{u_\sigma}_{\sigma=1}^S + \dim \angb{v_\sigma}_{\sigma=1}^S - S.
+  \end{aligned}
+\end{equation*}
+\end{lstlisting}
+\end{suggestionbox}
+
+---
+
+\section{Conclusioni e Valutazione Finale}
+
+Il Capitolo 2 è concepito con grande cura concettuale e adotta la dimostrazione più moderna, pulita ed elegante della letteratura specialistica. Le correzioni evidenziate in questo report sono per la maggior parte correzioni puntuali di disuguaglianze e precisazioni di passaggi algebrico-geometrici.
+
+Una volta integrate queste modifiche e rimossi i \texttt{\textbackslash todo}, il capitolo costituirà un testo matematico rigoroso, autocontenuto e di elevata qualità per la tesi di laurea.
+
+\end{document}

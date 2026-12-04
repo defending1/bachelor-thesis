@@ -1,0 +1,173 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,listings}
+
+% Palette cromatica elegante e professionale
+\definecolor{primaryBlue}{RGB}{24, 75, 140}
+\definecolor{accentTeal}{RGB}{0, 128, 128}
+\definecolor{bgBox}{RGB}{245, 248, 252}
+\definecolor{bgWarn}{RGB}{254, 243, 242}
+\definecolor{borderWarn}{RGB}{220, 38, 38}
+\definecolor{bgSuccess}{RGB}{240, 253, 244}
+\definecolor{borderSuccess}{RGB}{22, 163, 74}
+\definecolor{codeBg}{RGB}{248, 249, 250}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primaryBlue,
+    citecolor=accentTeal,
+    urlcolor=primaryBlue
+}
+
+% Box personalizzati per la peer review
+\newtcolorbox{majorcritbox}[1]{
+    colback=bgWarn,
+    colframe=borderWarn,
+    fonttitle=\bfseries\color{white},
+    coltitle=white,
+    title={#1},
+    boxrule=1pt,
+    arc=2.5mm,
+    breakable
+}
+
+\newtcolorbox{suggestionbox}[1]{
+    colback=bgSuccess,
+    colframe=borderSuccess,
+    fonttitle=\bfseries\color{white},
+    coltitle=white,
+    title={#1},
+    boxrule=1pt,
+    arc=2.5mm,
+    breakable
+}
+
+\newtcolorbox{infobox}[1]{
+    colback=bgBox,
+    colframe=primaryBlue,
+    fonttitle=\bfseries\color{white},
+    coltitle=white,
+    title={#1},
+    boxrule=1pt,
+    arc=2.5mm,
+    breakable
+}
+
+% Setup listings per LaTeX snippets
+\lstset{
+    backgroundcolor=\color{codeBg},
+    basicstyle=\small\ttfamily,
+    breaklines=true,
+    frame=single,
+    rulecolor=\color{gray!40},
+    keywordstyle=\color{primaryBlue}\bfseries,
+    commentstyle=\color{gray},
+    stringstyle=\color{accentTeal},
+    showstringspaces=false
+}
+
+% Macro matematiche locali
+\newcommand{\defeq}{\coloneqq}
+\newcommand{\krk}[1]{\operatorname{k-rk}\left(#1\right)}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\nnz}{\operatorname{nnz}}
+\newcommand{\s}{\mathcal{S}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\angb}[1]{\left\langle #1 \right\rangle}
+\newcommand{\bm}[1]{\mathbf{#1}}
+
+\title{\textbf{\Huge Peer Review Finale - Validation Report}\\
+\vspace{0.3cm}
+\Large Approvazione Metodologica, Scientifica e Redazionale dell'Elaborato di Tesi\\
+\large \textit{Revisione post-correzioni dei capitoli in \texttt{Sources/}}}
+\author{\textbf{Antigravity Peer Reviewer} --- Servizio di Revisione Accademica}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{infobox}{Scheda Informativa del Rapporto di Peer Review}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Ambito di Analisi:} Tutti i capitoli e sezioni contenuti nella cartella \texttt{Sources/}, successivi al primo ciclo di correzioni.
+    \item \textbf{Obiettivo del Report:} Certificare la risoluzione delle criticità precedentemente segnalate e stilare una brevissima checklist finale con le ultime sviste minori (typos) rimaste, in modo da portare l'elaborato alla forma perfetta per la stampa.
+\end{itemize}
+\end{infobox}
+
+\tableofcontents
+\newpage
+
+\section{Approvazione Generale dell'Elaborato}
+
+Il lavoro di revisione condotto dall'autore sui capitoli dell'elaborato è stato **eccezionale**. 
+Tutti i nodi concettuali critici che erano stati segnalati nel precedente round di peer review sono stati districati con successo e rigore matematico. L'elaborato è ora in uno stato definitivo, solido, e dimostra una notevole maturità scientifica.
+
+\subsection{Obiettivi Raggiunti con Successo}
+\begin{itemize}
+    \item \textbf{Rimozione dei \texttt{\textbackslash todo}:} Tutti i marcatori \texttt{\textbackslash todo} aperti, che riflettevano dubbi matematici (ad es., giustificazione della disuguaglianza di Sylvester, esistenza dell'iperpiano separatore, significato dell'unicità e dei riscalamenti), sono stati risolti brillantemente. Le argomentazioni inserite completano le dimostrazioni colmando in modo ineccepibile i vuoti logici precedenti.
+    \item \textbf{Dimostrazioni Geometriche (Capitolo 2):} È stato apprezzato il fix cruciale sul \emph{Permutation Lemma}, in cui la disuguaglianza di $(1 - \#\{M_{\alpha}\}) < 0$ invertiva correttamente il verso, elemento che garantisce ora la correttezza del passaggio. 
+    \item \textbf{Formalismo (Capitolo 1):} L'annullatore di un sottospazio $U^\perp$ è ora definito correttamente.
+    \item \textbf{Ristrutturazione logica (Capitolo 3):} Ottimo riordino della presentazione. L'algoritmo di Strassen ora si inserisce fluidamente dopo aver introdotto l'esponente asintotico $\omega$ e il teorema di Strassen stesso, fornendo una struttura didattica molto più convincente.
+    \item \textbf{Precisione tipografica e testuale:} Tutti i refusi linguistici e grammaticali (``qual'è'', ``in la geologia'', frasi mozze nell'Introduzione) sono stati epurati, producendo un registro molto più professionale.
+\end{itemize}
+
+---
+
+\section{Checklist delle Ultime Minuzie (Residual Typos)}
+
+Nel rileggere la tesi corretta, si evince che il $99\%$ del lavoro è concluso, tuttavia sono sfuggite un paio di minime imperfezioni tipografiche o terminologiche tra quelle segnalate in precedenza. Si riporta di seguito una brevissima lista di correzioni finali.
+
+\begin{majorcritbox}{Capitolo 2: Errore sull'Indice di Sommatoria (Teorema 2.9)}
+Nel **Teorema 2.9 (Kruskal, Sidiropoulos e Bro)**, l'equazione (2.4) riporta ancora un errore di battitura nell'indice superiore della sommatoria:
+\begin{equation}
+    \sum_{k=1}^r \krk{\s_{A_k}} \ge 2r + d - 1
+\end{equation}
+La somma deve estendersi su tutte le $d$ dimensioni (o $n$ nel caso generale) del tensore (i.e. sugli spazi $A_1 \dots A_d$), non fino ad $r$ (che è il rango). 
+
+\textbf{Azione richiesta:} Sostituire l'indice $r$ con $d$ (oppure $n$):
+\begin{equation}
+    \sum_{k=1}^d \krk{\s_{A_k}} \ge 2r + d - 1
+\end{equation}
+\end{majorcritbox}
+
+\begin{suggestionbox}{Capitolo 3: Terminologia "Mappa Bilineare" vs "Forma Bilineare"}
+All'inizio del Capitolo 3 (e.g. alla riga 60 e riga 76 del codice sorgente in \texttt{Chapter3.tex}), la terminologia non è ancora stata perfettamente uniformata:
+\begin{quote}
+\textit{``Un modo semplice di rappresentare una forma bilineare $\varphi \colon U \times V \to W$ come un tensore...''}
+\end{quote}
+In algebra, se il codominio è $W$ (spazio vettoriale generico), la dicitura esatta è **mappa bilineare** o **applicazione bilineare**. Si riserva **forma bilineare** solo al caso in cui il codominio è il campo scalare $\K$ o $\R$.
+
+\textbf{Azione richiesta:} Effettuare un Find \& Replace locale per sostituire \textit{``forma bilineare''} con \textit{``mappa bilineare''} dove appropriato (lasciando \textit{forma bilineare} solo quando effettivamente l'arrivo è unidimensionale).
+\end{suggestionbox}
+
+\begin{suggestionbox}{Capitolo 4: Acronimo ISI non corretto e Tono Tabella 4.1}
+Queste due correzioni sono state omesse durante la precedente sessione di revisione:
+\begin{enumerate}
+    \item \textbf{Acronimo ISI (riga 200 circa):} Attualmente si definisce come \textit{``ISI (intersignal interference)''}. Nella teoria dei segnali per DS-CDMA e telecomunicazioni, ISI significa universalmente **\textit{Intersymbol Interference}** (Interferenza Intersimbolica). Si prega di correggerlo.
+    \item \textbf{Tabella 4.1:} La descrizione dello scenario di rumore $\sigma_5$ riporta il testo \textit{``Fortissime interferenze''}. Sebbene chiaro, il registro è leggermente colloquiale. Si suggerisce caldamente di adottare una dicitura accademica come \textbf{\textit{``Degrado severo del segnale''}} o \textbf{\textit{``Interferenza dominante''}}.
+\end{enumerate}
+\end{suggestionbox}
+
+\section{Conclusione Finale}
+
+Il candidato ha dimostrato eccellente reattività nel sanare le criticità logiche e matematiche. Non rimangono dubbi sull'efficacia dell'opera e sul rigore della trattazione. Risolti gli ultimi tre dettagli (indice nel Teorema di Sidiropoulos, nomenclatura per le mappe bilineari e l'acronimo ISI), la tesi si attesterà come un lavoro encomiabile.
+
+Si autorizza la compilazione finale del documento. \textbf{Ottimo Lavoro!}
+
+\end{document}

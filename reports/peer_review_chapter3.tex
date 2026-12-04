@@ -1,0 +1,89 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[italian]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\title{Peer Review: Capitolo 3 - Applicazioni della CP alla complessità aritmetica}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+Questo report contiene una revisione del Capitolo 3, focalizzata sul filo conduttore, sulla correttezza formale della derivazione tensoriale e su aspetti di stile ed efficacia, in risposta alle tue richieste.
+
+\section{Filo conduttore (Struttura e Coesione)}
+
+Attualmente il capitolo procede con alcuni salti logici e riferimenti in avanti (es.\ citi i parametri di Strassen $r=7, n_0=2$ prima ancora di aver presentato l'algoritmo). Per rendere il filo conduttore più coeso e naturale, ti suggerisco questa riorganizzazione:
+
+\begin{enumerate}
+    \item \textbf{Mappe multilineari e moltiplicazione matriciale:} Inizia definendo il prodotto come mappa bilineare e il suo tensore strutturale (attuale Sezione 1). \emph{Il paragrafo ``Rappresentazione in coordinate'' starebbe effettivamente meglio nel Capitolo 1, essendo un preambolo di algebra multilineare pura.}
+    \item \textbf{Decomposizione low-rank di forme bilineari:} Sposta qui l'attuale Sezione 3. Mostra subito come il rango CP si traduca nel numero di moltiplicazioni non scalari (\emph{active multiplications}).
+    \item \textbf{Complessità aritmetica e definizione di $\omega$:} Introduci i circuiti aritmetici, $L(\varphi)$ e l'esponente $\omega$. A questo punto il lettore sa cos'è il rango e perché è vantaggioso.
+    \item \textbf{Il rango come misura della complessità:} Unifica la parte di ``Stimare la complessità nel caso generale'' (dove dimostri $\omega \le \log_{n_0} r$) con il Teorema di Strassen. Questo blocco diventa il cuore teorico del capitolo: lega definitivamente il rango tensoriale all'esponente $\omega$.
+    \item \textbf{Algoritmi di moltiplicazione veloce:} Solo ora presenta il caso \emph{naive} e l'algoritmo di Strassen. Il lettore ha tutti gli strumenti per capire perché Strassen ha $r=7$ e come questo si traduca in $\omega \le \log_2 7$.
+    \item \textbf{Stime, Algoritmi APA (Border Rank) ed Errore Algoritmico:} Mantieni queste sezioni alla fine, come naturale evoluzione (dal rango esatto al rango approssimato e alle conseguenze pratiche).
+\end{enumerate}
+
+\section{Derivazione del tensore (Caso Naive e Strassen)}
+
+Il testo attuale fa un po' di confusione nel passare dalla \emph{bilinear computation} al tensore, raccogliendo degli scalari per produrre altri scalari ($c_{ij}$), invece di usare le basi vettoriali. Per rendere la derivazione inattaccabile, ti suggerisco di inserire una premessa e usare la base canonica delle matrici.
+
+\textbf{Premessa da inserire (L'abuso di notazione):} \\
+Aggiungi questo \emph{Remark} per chiarire la notazione delle basi duali:
+\begin{quote}
+\emph{Con un comune abuso di notazione, nel definire il tensore strutturale identificheremo l'entrata scalare $a_{ij}$ con il funzionale lineare ad essa associato in $U^*$, ovvero l'elemento della base duale che estrae la coordinata $(i,j)$ dalla matrice. Lo stesso vale per $b_{kl}$ in $V^*$ e, se consideriamo la forma trilineare associata, per $c_{rs}$ nel terzo spazio duale $W^*$.}
+\end{quote}
+
+\textbf{Derivazione: Il caso naive} \\
+La matrice $C$ si scrive nella base canonica $\{E_{11}, E_{12}, E_{21}, E_{22}\}$ dello spazio di arrivo $W$ come:
+\[ C = c_{11}E_{11} + c_{12}E_{12} + c_{21}E_{21} + c_{22}E_{22} \]
+Sostituendo le definizioni dei $c_{ij}$ dell'algoritmo naive in termini delle moltiplicazioni $m_r$:
+\[ C = (m_1 + m_2)E_{11} + (m_3 + m_4)E_{12} + (m_5 + m_6)E_{21} + (m_7 + m_8)E_{22} \]
+Raccogliendo per $m_r$:
+\[ C = m_1 E_{11} + m_2 E_{11} + m_3 E_{12} + \dots \]
+I pesi $w_r \in W$ della \emph{bilinear computation} sono quindi esattamente le matrici di base. Applicando l'isomorfismo tra mappe bilineari e tensori (Prop 3.5), il tensore in $U^* \otimes V^* \otimes W$ è:
+\[ \langle 2 \rangle = a_{11} \otimes b_{11} \otimes E_{11} + a_{12} \otimes b_{21} \otimes E_{11} + \dots \]
+Passando alla forma trilineare in $U^* \otimes V^* \otimes W^*$, sostituiamo la base vettoriale $E_{ij}$ con la sua base duale $c_{ij}$, ottenendo il tensore classico:
+\[ \langle 2 \rangle = a_{11} \otimes b_{11} \otimes c_{11} + a_{12} \otimes b_{21} \otimes c_{11} + \dots \]
+
+\textbf{Derivazione: L'algoritmo di Strassen} \\
+La matrice $C$ è sempre:
+\[ C = c_{11} E_{11} + c_{12} E_{12} + c_{21} E_{21} + c_{22} E_{22} \]
+Sostituendo le formule di Strassen per i $c_{ij}$:
+\[ C = (m_1 + m_4 - m_5 + m_7) E_{11} + (m_3 + m_5) E_{12} + (m_2 + m_4) E_{21} + (m_1 - m_2 + m_3 + m_6) E_{22} \]
+Raggruppiamo ora i termini per $m_r$:
+\[ C = m_1(E_{11} + E_{22}) + m_2(E_{21} - E_{22}) + m_3(E_{12} + E_{22}) + m_4(E_{11} + E_{21}) + m_5(-E_{11} + E_{12}) + m_6 E_{22} + m_7 E_{11} \]
+I pesi $w_r \in W$ della \emph{bilinear computation} emergono naturalmente come le matrici che moltiplicano ogni $m_r$ (es.\ $w_1 = E_{11} + E_{22}$). \\
+Applichiamo ora l'isomorfismo per ottenere il tensore in $U^* \otimes V^* \otimes W$. Sapendo che $m_1 = s_1 t_1$, con i funzionali $s_1 = a_{11}+a_{22}$ e $t_1 = b_{11}+b_{22}$, il primo addendo del tensore è:
+\[ (a_{11} + a_{22}) \otimes (b_{11} + b_{22}) \otimes (E_{11} + E_{22}) \]
+Di nuovo, per passare alla forma trilineare in $U^* \otimes V^* \otimes W^*$ (come richiesto per ottenere la formula del tuo testo), ci basta sostituire le matrici di base con i rispettivi elementi della base duale $c_{ij}$:
+\[ \langle 2 \rangle = (a_{11} + a_{22}) \otimes (b_{11} + b_{22}) \otimes (c_{11} + c_{22}) + \dots \]
+Questo chiude formalmente e rigorosamente la derivazione.
+
+\section{Stile, Puritas e Note Editoriali}
+
+\begin{itemize}
+    \item \textbf{Mappe vs Forme Bilineari:} Nel \emph{todo} all'inizio chiedi lumi sull'ambiguità. In italiano e in algebra lineare, una mappa $U \times V \to W$ si chiama \textbf{applicazione bilineare} o \textbf{mappa bilineare}. Si usa il termine \textbf{forma bilineare} strettamente quando lo spazio di arrivo è il campo base ($W = \mathbb{K}$). Dato che il prodotto tra matrici restituisce una matrice, è una mappa bilineare. Quando usi la traccia $\mathrm{trace}(ABC)$, lo spazio di arrivo è $\mathbb{K}$, quindi diventa una forma trilineare. Ti consiglio di sistemare i termini di conseguenza.
+    
+    \item \textbf{Abuso di notazione $\langle m, n, p \rangle$:} Nel \emph{todo} chiedi ``Può andare bene?''. Sì, identificare l'algoritmo (la mappa) con il suo tensore strutturale usando il simbolo $\langle m, n, p \rangle$ è una prassi standard nella teoria della complessità algebrica.
+    
+    \item \textbf{Monotonia (Proposizione 3.8):} Nel \emph{todo} ``non chiaro se anche l'equazione sopra garantisca monotonia''. La monotonia non deriva da quell'equazione, ma da un fatto strutturale: se $n \le n'$, puoi immergere matrici $n \times n$ in matrici $n' \times n'$ riempiendole di zeri (padding). L'algoritmo per $n'$ calcolerà correttamente anche il prodotto per $n$ usando lo stesso numero di moltiplicazioni. Da qui $M(n) \le M(n')$.
+    
+    \item \textbf{Master Theorem:} Nel \emph{todo} chiedi se si può usare la Proposizione 3.7 invece del Master Theorem. Sì. Il limite $\omega \le \log_{n_0} r$ è esattamente il risultato del Master Theorem applicato alla ricorrenza $M(n) = r M(n/n_0) + O(n^2)$. Derivarlo per via algebrica tramite il rango tensoriale dei prodotti di Kronecker è molto più elegante per una tesi matematica.
+    
+    \item \textbf{Refusi minori:}
+    \begin{itemize}
+        \item ``semplicficare'' $\to$ ``semplificare''
+        \item ``impiegano un asintoticamente numero minore'' $\to$ ``impiegano asintoticamente un numero minore''
+        \item ``costo della moltiplicazioni possa essere asintoticamente pari a quello delle moltiplicazioni.'' $\to$ Immagino intendessi ``\dots pari a quello delle addizioni.'' (o proporzionale al numero di entrate $O(n^2)$).
+        \item ``Dalla notazione $M_\mathbb{K}(h)$ e $\omega_\mathbb{K}$ è dovuta\dots'' $\to$ ``La notazione [\dots] è dovuta\dots''
+        \item ``se $\exists$ tempo'' (nel commento finale) $\to$ ricorda di rimuoverlo nella versione finale.
+    \end{itemize}
+\end{itemize}
+
+\end{document}
