@@ -12,7 +12,7 @@ $
 M = U V^top = u_1 v_1 + u_2 v_2 + dots.c + u_R v_R.
 $
 #pause
-*non* è mai unica: esistono infinite scritture
+#def-hl[non] è unica: esistono infinite scritture
 $
 M = U P P^(-1) V^(top) = (U P)(V P^(-top))^(top).
 $

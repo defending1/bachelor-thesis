@@ -1,8 +1,7 @@
 // Centralized prelude for packages, theme, and tensor math helpers
-#import "@preview/theorion:0.6.0": *
+#import "simple.typ": *
 #import "touying/lib.typ": *
 #import "@preview/dashy-todo:0.1.3": todo
-#import themes.simple: *
 #import "@preview/numbly:0.1.0": numbly
 #import "theme.typ": *
 #import "tensors.typ": *
@@ -42,5 +41,7 @@
 #let fletcher-diagram = touying-reducer.with(reduce: fletcher.diagram, cover: fletcher.hide)
 
 
-#let tens-hl(content) = text(purple)[#content]
-#let mat-hl(content) = text(blue)[#content]
+#let tens-hl(content) = text(fill: purple)[#content]
+#let mat-hl(content) = text(fill: blue)[#content]
+#let def-hl(content) = text(fill: definition-color, weight: "bold")[#content]
+#let remark-hl(content) = text(fill: remark-color, weight: "bold")[#content]

@@ -125,7 +125,7 @@
           align(center, text(size: 0.9em, info.subtitle))
         }
         v(0.4em)
-        align(center, image("../../figures/cp.pdf", height: 3.2em))
+        align(center, image("../../figures/cp.pdf", height: 5em))
         v(0.4em)
         if info.author != none or info.advisor != none or info.relatore != none {
           let author-content = if info.author != none { info.author } else { [] }

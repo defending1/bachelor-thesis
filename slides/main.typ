@@ -1,11 +1,16 @@
 #import "lib.typ": *
+#import "figures/grazie_cetz.typ": grazie-cetz-horizontal, grazie-cetz-angled
 
 
 
 #show: simple-theme.with(
   aspect-ratio: "4-3",
   footer: [],
-  config-common(frozen-counters: (theorem-counter,)),  // freeze theorem counter for animation
+  config-common(
+    frozen-counters: (theorem-counter,),
+    reset-footnote-number-per-slide: false,
+    label-only-on-last-subslide: (figure, math.equation, heading, footnote, block),
+  ),  // freeze theorem counter for animation
   config-info(
     title: [Tensor Canonical Polyadic Decomposition\ and the Complexity of Matrix Multiplication],
     subtitle: [Tesi di laurea triennale],
@@ -33,9 +38,9 @@
 #include "sections/04-section.typ"
 
 #empty-slide[
-  #align(center + horizon)[#text(35pt, weight: "bold", fill: gradient.radial(..color.map.rainbow))[\*Grazie per
-  l'attenzione!\*]]
-
+  #align(center + horizon)[
+    #grazie-cetz-horizontal(scale: 0.25)
+  ]
 ]
 
 #bibliography("Thesis.bib")

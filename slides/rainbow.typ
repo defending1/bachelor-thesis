@@ -1,4 +1,10 @@
-#import "../core.typ": *
+// Environment title colors (darker shades for high contrast)
+#let theorem-color = rgb("#c2410c")      // Dark orange
+#let lemma-color = theorem-color          // Dark orange
+#let proposition-color = theorem-color    // Dark orange
+#let definition-color = theorem-color     // Dark orange (same as theorems)
+#let remark-color = rgb("#1e40af")       // Dark blue
+#let example-color = remark-color        // Dark blue (same as remarks)
 
 /// A simple render function with a colored start border
 #let render-fn(
@@ -33,12 +39,14 @@
     // Main rendering
     block(
       stroke: language-aware-start(.25em + fill),
-      inset: language-aware-start(1em) + (y: .75em),
+      inset: language-aware-start(0.8em) + (y: 0.35em),
+      above: 0.5em,
+      below: 0.5em,
       width: 100%,
       ..args,
       [
         #if full-title != "" {
-          block(sticky: true, strong(text(fill: fill, full-title)))
+          block(sticky: true, below: 0.35em, text(weight: "bold", fill: fill, full-title))
         }
         #indent-repairer(body)
       ],
@@ -51,21 +59,21 @@
   "theorem",
   theorion-i18n-map.at("theorem"),
   inherited-levels: 2,
-  render: render-fn.with(fill: red.darken(20%)),
+  render: render-fn.with(fill: theorem-color),
 )
 
 #let (lemma-counter, lemma-box, lemma, show-lemma) = make-frame(
   "lemma",
   theorion-i18n-map.at("lemma"),
   counter: theorem-counter,
-  render: render-fn.with(fill: teal.darken(10%)),
+  render: render-fn.with(fill: lemma-color),
 )
 
 #let (corollary-counter, corollary-box, corollary, show-corollary) = make-frame(
   "corollary",
   theorion-i18n-map.at("corollary"),
   inherited-from: theorem-counter,
-  render: render-fn.with(fill: fuchsia.darken(10%)),
+  render: render-fn.with(fill: theorem-color),
 )
 
 // Definitions and foundations
@@ -78,21 +86,21 @@
   "definition",
   theorion-i18n-map.at("definition"),
   counter: theorem-counter,
-  render: render-fn.with(fill: orange),
+  render: render-fn.with(fill: definition-color),
 )
 
 #let (axiom-counter, axiom-box, axiom, show-axiom) = make-frame(
   "axiom",
   theorion-i18n-map.at("axiom"),
   counter: theorem-counter,
-  render: render-fn.with(fill: green.darken(20%)),
+  render: render-fn.with(fill: definition-color),
 )
 
 #let (postulate-counter, postulate-box, postulate, show-postulate) = make-frame(
   "postulate",
   theorion-i18n-map.at("postulate"),
   counter: theorem-counter,
-  render: render-fn.with(fill: maroon),
+  render: render-fn.with(fill: definition-color),
 )
 
 // Important results
@@ -105,7 +113,7 @@
   "proposition",
   theorion-i18n-map.at("proposition"),
   counter: theorem-counter,
-  render: render-fn.with(fill: blue.darken(10%)),
+  render: render-fn.with(fill: proposition-color),
 )
 
 #let (
@@ -117,14 +125,14 @@
   "assumption",
   theorion-i18n-map.at("assumption"),
   counter: theorem-counter,
-  render: render-fn.with(fill: purple.darken(10%)),
+  render: render-fn.with(fill: proposition-color),
 )
 
 #let (property-counter, property-box, property, show-property) = make-frame(
   "property",
   theorion-i18n-map.at("property"),
   counter: theorem-counter,
-  render: render-fn.with(fill: eastern.darken(10%)),
+  render: render-fn.with(fill: proposition-color),
 )
 
 #let (
@@ -136,7 +144,7 @@
   "conjecture",
   theorion-i18n-map.at("conjecture"),
   counter: theorem-counter,
-  render: render-fn.with(fill: navy.darken(10%)),
+  render: render-fn.with(fill: proposition-color),
 )
 
 
@@ -144,35 +152,35 @@
   "remark",
   theorion-i18n-map.at("remark"),
   counter: theorem-counter,
-  render: render-fn.with(fill: fuchsia.darken(10%)),
+  render: render-fn.with(fill: remark-color),
 )
 
 #let (note-counter, note-box, note, show-note) = make-frame(
   "note",
   theorion-i18n-map.at("note"),
   counter: theorem-counter,
-  render: render-fn.with(fill: navy.darken(10%)),
+  render: render-fn.with(fill: remark-color),
 )
 
 #let (example-counter, example-box, example, show-example) = make-frame(
   "example",
   theorion-i18n-map.at("example"),
   counter: theorem-counter,
-  render: render-fn.with(fill: olive),
+  render: render-fn.with(fill: example-color),
 )
 
 #let (exercise-counter, exercise-box, exercise, show-exercise) = make-frame(
   "exercise",
   theorion-i18n-map.at("exercise"),
   counter: theorem-counter,
-  render: render-fn.with(fill: orange),
+  render: render-fn.with(fill: example-color),
 )
 
 #let (problem-counter, problem-box, problem, show-problem) = make-frame(
   "problem",
   theorion-i18n-map.at("problem"),
   counter: theorem-counter,
-  render: render-fn.with(fill: eastern.darken(10%)),
+  render: render-fn.with(fill: example-color),
 )
 
 /// Collection of show rules for all theorem environments
