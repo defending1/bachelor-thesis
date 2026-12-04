@@ -3,7 +3,7 @@
 
 \PassOptionsToPackage{
 	DIV  = 10,    % TODO: Make configurable
-	BCOR = 10mm,  % TODO: Make configurable
+	BCOR = 0mm,   % Set to 0mm so typearea margins do not sum with geometry
 }{typearea}
 
 \PassOptionsToPackage{leqno}{amsmath}
@@ -18,6 +18,21 @@
 	toc=bibliography,
 	toc=index,]{scrbook}
 
+% Page geometry (geometry loaded AFTER scrbook to prevent 0pt paper size errors and override typearea)
+\RequirePackage{geometry}
+\geometry{
+	a4paper,
+	twoside,
+	inner=25mm,
+	outer=25mm,
+	top=35mm,
+	bottom=35mm,
+	bindingoffset=10mm,
+	headheight=15pt,
+}
+
+
+%
 \RequirePackage{iftex}
 \newif\ifxetexorluatex\xetexorluatexfalse
 \ifxetex
