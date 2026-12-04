@@ -58,3 +58,5 @@ Thumbs.db
 .agents/
 skills-lock.json
 *.npz
+slides/typst-theorion/issues
+*.png
